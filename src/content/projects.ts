@@ -218,7 +218,7 @@ const workCovers: Record<string, ProjectCard["image"]> = {
   },
   "product-coverage-pim": {
     src: productCoverage,
-    alt: "4\u00d7 products ready to register and support within two weeks of release: a short bar before the PIM connection, a bar four times longer after",
+    alt: "Home.ID My products page in Dutch: three registered Philips appliances, an espresso machine, a steam iron and an airfryer, with a button to register a new product. 4\u00d7 more products ready to register",
   },
   "home-id": {
     src: homeIdLanding,

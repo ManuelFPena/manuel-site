@@ -199,7 +199,7 @@ export const caseStudies: CaseStudy[] = [
     summary: "One tick at checkout registers the product for warranty on Home.ID. Live on Philips webshops in 19 countries: registrations +36%, 8 in 10 buyers opt in.",
     tags: ["Registration", "E-commerce", "Post-purchase"],
     role: "Product Owner, Digital Experience (Home.ID), Versuni",
-    period: todo("Year it went live"),
+    period: "2026",
     problem: {
       body: "Registration is how we know who owns which product, and it unlocks warranty and support. But asking people to register later, in a separate step, lost most of them.",
     },

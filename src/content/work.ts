@@ -103,95 +103,8 @@ export const caseStudies: CaseStudy[] = [
     figures: [{ value: "4×", label: "more products available for registration and support, within two weeks of release" }],
   },
   {
-    slug: "growth-intelligence-revenue-drivers",
-    index: "03",
-    title: "Growth intelligence: why revenue moved",
-    summary: "A price, volume and mix model that explains 100% of each month’s D2C revenue change, by business unit, with the story written out.",
-    tags: ["Growth intelligence", "Price-volume-mix", "Revenue analytics"],
-    role: "Product Owner, Versuni",
-    period: "2026",
-    problem: {
-      body: "Revenue reports showed how much revenue moved, not why. A weak month can mean fewer orders, deeper discounts or a cheaper mix of products, and each needs a different response. Without the why, reviews debated numbers instead of acting.",
-    },
-    context: {
-      body: [
-        "Philips direct-to-consumer webshops across Europe and the US, five business units from coffee to garment care.",
-        "Order-level sales data joined to the product master, month by month and week by week.",
-        "Part of a growth intelligence notebook I built in Databricks, together with the trading performance matrix.",
-      ],
-    },
-    myRole: {
-      body: [
-        "Give the trading review one trusted answer to “why did revenue move?”",
-        "Built it end to end on my own: data pipelines from the order and product master tables, the model, the charts and the narrative rules, in Python and SQL on Databricks.",
-      ],
-    },
-    approach: {
-      body: [
-        "Split every month’s revenue change into volume (units sold), price (revenue per unit) and mix (which categories sold), category by category.",
-        "Reconciled the three drivers to the actual change, so the numbers hold up in a review.",
-        "Wrote a plain-language reading for each driver and combination, so the review starts from the story, not the spreadsheet.",
-      ],
-    },
-    decision: {
-      body: "Name one main driver per month instead of showing three numbers. When no driver is at least 25% bigger than the next, call the month balanced and drill down to category or product before drawing conclusions.",
-    },
-    outcome: {
-      body: [
-        "100% of each month’s revenue change explained by three drivers.",
-        "In a peak sales month it showed the full picture: growth came from volume, discounts took part of it back through price, and a shift to premium products added it back through mix.",
-        todo("Who used it and what changed: e.g. monthly trading review, promotion follow-up. Relative indicators only"),
-      ],
-    },
-    figures: [
-      { value: "100%", label: "of each month’s revenue change explained" },
-      { value: "3", label: "drivers: volume, price and mix" },
-    ],
-  },
-  {
-    slug: "growth-intelligence-trading-matrix",
-    index: "04",
-    title: "Growth intelligence: where to look next",
-    summary: "A bubble matrix that points the trading review at the biggest risk, not the biggest swing: growth against revenue share, from country down to product.",
-    tags: ["Growth intelligence", "Category growth", "Data visualization"],
-    role: "Product Owner, Versuni",
-    period: "2026",
-    problem: {
-      body: "Monthly trading tables listed every country, category and product with a growth rate. Big and small lines looked the same, so attention went to the biggest swing, not the biggest risk.",
-    },
-    context: {
-      body: [
-        "Same D2C sales data as the revenue driver model, across countries, business units, categories and products.",
-        "Built for the monthly trading review: which markets and products need attention first.",
-      ],
-    },
-    myRole: {
-      body: "Help the team decide where to act first. Built it end to end on my own, from the data pipelines to the matrix and the reading guide for the business.",
-    },
-    approach: {
-      body: [
-        "Plotted growth against share of revenue, with bubble size for revenue and colour for direction.",
-        "Four quadrants, each with its own question: Defend (large, growing), Recover (large, declining), Emerging (small, growing), Review (small, declining).",
-        "The same matrix at four levels, from country to business unit, category and product, to move from where to why.",
-      ],
-    },
-    decision: {
-      body: "Compare complete months only. A month in progress always looks like a decline and sends the team after problems that aren’t there, so the matrix waits for the month to close.",
-    },
-    outcome: {
-      body: [
-        "One view that ranks every line by size and direction, from country down to product.",
-        todo("Who uses it and what it changed: e.g. which quadrant or market got action first. Relative indicators only"),
-      ],
-    },
-    figures: [
-      { value: "4", label: "quadrants, each with its own action" },
-      { value: "4", label: "levels, from country down to product" },
-    ],
-  },
-  {
     slug: "satisfaction-guarantee",
-    index: "05",
+    index: "03",
     title: "A 60-day money-back guarantee, built on registration",
     summary: "The Philips satisfaction guarantee, run through Home.ID: register, check eligibility and claim in one flow. Live in Poland and the Nordics, 97 eligible models.",
     tags: ["Campaigns", "Post-purchase", "Market personalization"],
@@ -236,7 +149,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "air-filter-1pln",
-    index: "06",
+    index: "04",
     title: "Register the purifier, unlock the filter",
     summary: "A purchase incentive on Home.ID in Poland: buy a Philips air purifier or humidifier, register it, and unlock a nearly free replacement filter. 65 eligible models.",
     tags: ["Campaigns", "Post-purchase", "Market personalization"],
@@ -281,7 +194,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "checkout-auto-registration",
-    index: "07",
+    index: "05",
     title: "Registered at checkout",
     summary: "One tick at checkout registers the product for warranty on Home.ID. Live on Philips webshops in 19 countries: registrations +36%, 8 in 10 buyers opt in.",
     tags: ["Registration", "E-commerce", "Post-purchase"],
@@ -326,7 +239,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "search-product-discovery",
-    index: "08",
+    index: "06",
     title: "Search that reads the label",
     summary: "I found that ~10% of product searchers type the full code from the label, which search couldn’t read. Fixed it at the root instead of with helper text.",
     tags: ["Search", "Behavioural analysis", "Product discovery"],
@@ -368,7 +281,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "service-center-locator",
-    index: "09",
+    index: "07",
     title: "Find a repair centre near you",
     summary: "A self-service repair map on Home.ID that replaced a PDF list: 108 centres in Italy, then more countries. Fewer calls to consumer care, more appliances repaired.",
     tags: ["Consumer care", "Self-service", "Repair"],
@@ -414,7 +327,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "app-user-states",
-    index: "10",
+    index: "08",
     title: "Who actually uses the app",
     summary: "A six-state framework for the HomeID app that showed connected-appliance owners are 4× more likely to be loyal. Loyal users +21% year on year.",
     tags: ["App analytics", "Retention", "Segmentation"],
@@ -460,6 +373,93 @@ export const caseStudies: CaseStudy[] = [
       { value: "+21%", label: "loyal users, year on year" },
       { value: "4×", label: "more likely to be loyal: connected-appliance owners" },
       { value: "6", label: "user states, from churned to loyal" },
+    ],
+  },
+  {
+    slug: "growth-intelligence-revenue-drivers",
+    index: "09",
+    title: "Growth intelligence: why revenue moved",
+    summary: "A price, volume and mix model that explains 100% of each month’s D2C revenue change, by business unit, with the story written out.",
+    tags: ["Growth intelligence", "Price-volume-mix", "Revenue analytics"],
+    role: "Product Owner, Versuni",
+    period: "2026",
+    problem: {
+      body: "Revenue reports showed how much revenue moved, not why. A weak month can mean fewer orders, deeper discounts or a cheaper mix of products, and each needs a different response. Without the why, reviews debated numbers instead of acting.",
+    },
+    context: {
+      body: [
+        "Philips direct-to-consumer webshops across Europe and the US, five business units from coffee to garment care.",
+        "Order-level sales data joined to the product master, month by month and week by week.",
+        "Part of a growth intelligence notebook I built in Databricks, together with the trading performance matrix.",
+      ],
+    },
+    myRole: {
+      body: [
+        "Give the trading review one trusted answer to “why did revenue move?”",
+        "Built it end to end on my own: data pipelines from the order and product master tables, the model, the charts and the narrative rules, in Python and SQL on Databricks.",
+      ],
+    },
+    approach: {
+      body: [
+        "Split every month’s revenue change into volume (units sold), price (revenue per unit) and mix (which categories sold), category by category.",
+        "Reconciled the three drivers to the actual change, so the numbers hold up in a review.",
+        "Wrote a plain-language reading for each driver and combination, so the review starts from the story, not the spreadsheet.",
+      ],
+    },
+    decision: {
+      body: "Name one main driver per month instead of showing three numbers. When no driver is at least 25% bigger than the next, call the month balanced and drill down to category or product before drawing conclusions.",
+    },
+    outcome: {
+      body: [
+        "100% of each month’s revenue change explained by three drivers.",
+        "In a peak sales month it showed the full picture: growth came from volume, discounts took part of it back through price, and a shift to premium products added it back through mix.",
+        todo("Who used it and what changed: e.g. monthly trading review, promotion follow-up. Relative indicators only"),
+      ],
+    },
+    figures: [
+      { value: "100%", label: "of each month’s revenue change explained" },
+      { value: "3", label: "drivers: volume, price and mix" },
+    ],
+  },
+  {
+    slug: "growth-intelligence-trading-matrix",
+    index: "10",
+    title: "Growth intelligence: where to look next",
+    summary: "A bubble matrix that points the trading review at the biggest risk, not the biggest swing: growth against revenue share, from country down to product.",
+    tags: ["Growth intelligence", "Category growth", "Data visualization"],
+    role: "Product Owner, Versuni",
+    period: "2026",
+    problem: {
+      body: "Monthly trading tables listed every country, category and product with a growth rate. Big and small lines looked the same, so attention went to the biggest swing, not the biggest risk.",
+    },
+    context: {
+      body: [
+        "Same D2C sales data as the revenue driver model, across countries, business units, categories and products.",
+        "Built for the monthly trading review: which markets and products need attention first.",
+      ],
+    },
+    myRole: {
+      body: "Help the team decide where to act first. Built it end to end on my own, from the data pipelines to the matrix and the reading guide for the business.",
+    },
+    approach: {
+      body: [
+        "Plotted growth against share of revenue, with bubble size for revenue and colour for direction.",
+        "Four quadrants, each with its own question: Defend (large, growing), Recover (large, declining), Emerging (small, growing), Review (small, declining).",
+        "The same matrix at four levels, from country to business unit, category and product, to move from where to why.",
+      ],
+    },
+    decision: {
+      body: "Compare complete months only. A month in progress always looks like a decline and sends the team after problems that aren’t there, so the matrix waits for the month to close.",
+    },
+    outcome: {
+      body: [
+        "One view that ranks every line by size and direction, from country down to product.",
+        todo("Who uses it and what it changed: e.g. which quadrant or market got action first. Relative indicators only"),
+      ],
+    },
+    figures: [
+      { value: "4", label: "quadrants, each with its own action" },
+      { value: "4", label: "levels, from country down to product" },
     ],
   },
 ];

@@ -135,8 +135,11 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     myRole: {
-      draft: true,
-      body: "Close the coverage gap without thinning the documentation. I framed the problem as coverage, set a staged plan, defined how coverage is measured, and delivered it with engineering sprint by sprint.",
+      body: [
+        "Design a measurement framework that shows how complete product coverage really is.",
+        "Build gap analytics to detect which products are missing data or documents.",
+        "Report progress as gaps close, so every sprint has a clear target.",
+      ],
     },
     approach: {
       body: [

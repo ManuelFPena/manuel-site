@@ -417,8 +417,11 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     decision: {
-      draft: true,
-      body: "Treat product registration and connectivity as engagement drivers, not admin. Owners of connected appliances were far more likely to be loyal, so we pushed registration and marketing opt-in instead of blanket campaigns, and sized win-back by the churned users we could still reach.",
+      body: [
+        "Use the framework as the baseline for how the app’s user engine moves, state by state.",
+        "Work on every success metric, and always read them year on year and quarter on quarter.",
+        "Make it the standard view of the app in the Digital business’s quarterly business reviews (QBRs).",
+      ],
     },
     outcome: {
       body: [

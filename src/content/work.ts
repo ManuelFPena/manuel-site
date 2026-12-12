@@ -62,8 +62,55 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: "product-coverage-pim",
+    slug: "product-page-checker",
     index: "02",
+    title: "A checker that reads the fine print",
+    summary: "A self-initiated pilot: open-source AI on a Mac mini checks public Home.ID product pages for wrong or missing documents. Opening the PDF took precision from 38% to 100%, and the biggest lesson was where not to use the model.",
+    tags: ["AI pilot", "Evaluation", "Compliance", "Local AI models"],
+    role: "Self-initiated pilot: product owner, analyst and builder",
+    period: "2026 · Pilot",
+    problem: {
+      body: "Every product page must link the right manual and declaration of conformity, in the local language. Checking that by hand across 57 countries doesn’t scale, and a wrong document is a compliance risk.",
+    },
+    context: {
+      body: [
+        "Built on my own time, on public Home.ID pages only. Open-source models run locally on a Mac mini, so no data leaves the machine.",
+        "First market: the Dutch site. 21 product pages, air purifiers and an espresso machine, and every PDF they link.",
+        "Run as a series of modules, each closed with a score: model size, multilingual search, extraction, evaluation, agents.",
+      ],
+    },
+    myRole: {
+      draft: true,
+      body: "Frame the problem, build the hand-checked gold set, write the checks and judge every result. I owned it end to end, with Claude Code as pair programmer.",
+    },
+    approach: {
+      body: [
+        "Rules first, no AI: flag suspect documents from page labels and file names. Fast, but 13 of 21 flags were false alarms.",
+        "A gold set of 40 documents, each checked by opening the PDF, so every method gets a real score instead of an impression.",
+        "Then an AI agent: a 7B model opens the PDF with small tools (which models it covers, which languages, EU or UK declaration) and answers yes, no or escalate. Every step is logged.",
+      ],
+    },
+    decision: {
+      body: "Let code decide, and keep the model for what code can’t settle. Three agent versions reached 54% precision at best; the same tools with plain rules reached 100%. I stopped tuning rather than overfit 21 examples, and kept the agent for unusual documents, always escalated to a person.",
+    },
+    outcome: {
+      body: [
+        "Precision on flagged documents from 38% to 100%, with no real issue missed. Nothing changes on the site without a person.",
+        "Found real document errors on live pages, such as a declaration for the wrong market and a manual without Dutch.",
+        priv("Specifics: the \u201cEU\u201d declaration on four air purifier pages was a UK (UKCA) file; one manual was the non-EU version with no Dutch."),
+        "Earlier modules tested the parts: 11 of 12 customer questions matched to the right help article across languages, and 112 of 120 product-safety fields right on an unseen test.",
+        "Next: product images, more countries, and a review screen that shows why each document was flagged.",
+      ],
+    },
+    figures: [
+      { value: "38% → 100%", label: "precision on flagged documents" },
+      { value: "40", label: "documents in the hand-checked gold set" },
+      { value: "0", label: "real issues missed" },
+    ],
+  },
+  {
+    slug: "product-coverage-pim",
+    index: "03",
     title: "Every product, ready to register",
     summary: "4× more products ready to register and support in two weeks, by making the company’s product information system the single source for Home.ID.",
     tags: ["Product data", "Compliance", "Platform"],
@@ -104,7 +151,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "satisfaction-guarantee",
-    index: "03",
+    index: "04",
     title: "A 60-day money-back guarantee, built on registration",
     summary: "The Philips satisfaction guarantee, run through Home.ID: register, check eligibility and claim in one flow. Live in Poland and the Nordics, 97 eligible models.",
     tags: ["Campaigns", "Post-purchase", "Market personalization"],
@@ -149,7 +196,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "air-filter-1pln",
-    index: "04",
+    index: "05",
     title: "Register the purifier, unlock the filter",
     summary: "A purchase incentive on Home.ID in Poland: buy a Philips air purifier or humidifier, register it, and unlock a nearly free replacement filter. 65 eligible models.",
     tags: ["Campaigns", "Post-purchase", "Market personalization"],
@@ -194,7 +241,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "checkout-auto-registration",
-    index: "05",
+    index: "06",
     title: "Registered at checkout",
     summary: "One tick at checkout registers the product for warranty on Home.ID. Live on Philips webshops in 19 countries: registrations +36%, 8 in 10 buyers opt in.",
     tags: ["Registration", "E-commerce", "Post-purchase"],
@@ -239,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "search-product-discovery",
-    index: "06",
+    index: "07",
     title: "Search that reads the label",
     summary: "I found that ~10% of product searchers type the full code from the label, which search couldn’t read. Fixed it at the root instead of with helper text.",
     tags: ["Search", "Behavioural analysis", "Product discovery"],
@@ -281,7 +328,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "service-center-locator",
-    index: "07",
+    index: "08",
     title: "Find a repair centre near you",
     summary: "A self-service repair map on Home.ID that replaced a PDF list: 108 centres in Italy, then more countries. Fewer calls to consumer care, more appliances repaired.",
     tags: ["Consumer care", "Self-service", "Repair"],
@@ -327,7 +374,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "app-user-states",
-    index: "08",
+    index: "09",
     title: "Who actually uses the app",
     summary: "A six-state framework for the HomeID app that showed connected-appliance owners are 4× more likely to be loyal. Loyal users +21% year on year.",
     tags: ["App analytics", "Retention", "Segmentation"],
@@ -377,7 +424,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "growth-intelligence-revenue-drivers",
-    index: "09",
+    index: "10",
     title: "Growth intelligence: why revenue moved",
     summary: "A price, volume and mix model that explains 100% of each month’s D2C revenue change, by business unit, with the story written out.",
     tags: ["Growth intelligence", "Price-volume-mix", "Revenue analytics"],
@@ -423,7 +470,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "growth-intelligence-trading-matrix",
-    index: "10",
+    index: "11",
     title: "Growth intelligence: where to look next",
     summary: "A bubble matrix that points the trading review at the biggest risk, not the biggest swing: growth against revenue share, from country down to product.",
     tags: ["Growth intelligence", "Category growth", "Data visualization"],

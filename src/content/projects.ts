@@ -7,6 +7,7 @@ import appUserStates from "../../public/projects/app-user-states.jpg";
 import productCoverage from "../../public/projects/product-coverage.jpg";
 import searchLabel from "../../public/projects/search-label.jpg";
 import satisfactionGuarantee from "../../public/projects/satisfaction-guarantee.jpg";
+import productPageChecker from "../../public/projects/product-page-checker.jpg";
 import mapalab from "../../public/projects/mapalab.jpg";
 import mapalabCover from "../../public/projects/mapalab-cover.jpg";
 import mapalabCommand from "../../public/projects/screens/mapalab-command-center.jpg";
@@ -188,6 +189,10 @@ export const personalProjects: PersonalProject[] = [
 const tones: CoverTone[] = ["green", "sand", "ink", "clay"];
 /** Real screenshots for work cards, by case-study slug. Others keep a generated cover. */
 const workCovers: Record<string, ProjectCard["image"]> = {
+  "product-page-checker": {
+    src: productPageChecker,
+    alt: "Read the document, not the file name: precision on 21 flagged documents. File-name rules 38%, local AI agent 54%, code checks 100%",
+  },
   "checkout-auto-registration": {
     src: checkoutAutoRegistration,
     alt: "Philips webshop checkout in the Netherlands: the ticked box Registreer je product, and the result: +36% product registrations",

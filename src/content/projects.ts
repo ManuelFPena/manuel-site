@@ -219,7 +219,7 @@ const workCovers: Record<string, ProjectCard["image"]> = {
   },
   "app-user-states": {
     src: appUserStates,
-    alt: "The HomeID app user-state framework as a table: states from churned to loyal, with who they are, the objective and key actions",
+    alt: "Six user states, one plan each: the HomeID app user-state framework in an app window, states from churned to loyal with who they are, the objective and key actions",
   },
   "product-coverage-pim": {
     src: productCoverage,

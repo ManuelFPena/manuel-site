@@ -11,10 +11,11 @@ import { ProjectCover } from "@/components/ProjectCover";
 import { SauceMap } from "@/components/sauces/SauceMap";
 import { getPersonalProject, kindLabel, personalProjects, projects, type PersonalProject } from "@/content/projects";
 import { caseStudies, getCaseStudy } from "@/content/work";
-import { caseMedia, type CaseMedia } from "@/content/screens";
+import { caseMedia, type CaseMedia, type CaseWidgetSpec } from "@/content/screens";
 import { AppWindow, BrowserFrame } from "@/components/BrowserFrame";
 import { UserStateFramework } from "@/components/UserStateFramework";
 import { ModelEval } from "@/components/ModelEval";
+import { AgentRoadmap } from "@/components/AgentRoadmap";
 
 type Params = { slug: string };
 
@@ -216,12 +217,13 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
   );
 }
 
-function CaseWidget({ widget, className }: { widget: NonNullable<CaseMedia["widget"]>; className: string }) {
+function CaseWidget({ widget, className }: { widget: CaseWidgetSpec; className: string }) {
   return (
     <figure className={`${className} max-w-[1040px]`}>
       <AppWindow title={widget.title}>
         {widget.kind === "user-states" && <UserStateFramework />}
         {widget.kind === "model-eval" && <ModelEval />}
+        {widget.kind === "agent-roadmap" && <AgentRoadmap />}
       </AppWindow>
       <figcaption className="mt-3 max-w-[60ch] text-[0.9rem] leading-relaxed text-muted">{widget.caption}</figcaption>
     </figure>
@@ -230,9 +232,10 @@ function CaseWidget({ widget, className }: { widget: NonNullable<CaseMedia["widg
 
 function CaseScreens({ media }: { media: CaseMedia }) {
   const [lead, ...rest] = media.screens ?? [];
+  const widgets = media.widget ? (Array.isArray(media.widget) ? media.widget : [media.widget]) : [];
   return (
     <section aria-label="In the product" className="pb-10 sm:pb-14">
-      {media.widget && !media.widget.after && <CaseWidget widget={media.widget} className="mb-8" />}
+      {widgets.filter((w) => !w.after).map((w) => <CaseWidget key={w.kind} widget={w} className="mb-8" />)}
       {lead && (
         <figure className="max-w-[960px]">
           <BrowserFrame src={lead.src} alt={lead.alt} url={lead.url} priority />
@@ -251,7 +254,7 @@ function CaseScreens({ media }: { media: CaseMedia }) {
           ))}
         </ul>
       )}
-      {media.widget?.after && <CaseWidget widget={media.widget} className="mt-10" />}
+      {widgets.filter((w) => w.after).map((w) => <CaseWidget key={w.kind} widget={w} className="mt-10" />)}
       {media.links && media.links.length > 0 && (
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
           {media.links.map((l) => (

@@ -26,7 +26,14 @@ export type CaseMedia = {
   screens?: Screen[];
   links?: { href: string; label: string }[];
   /** A table or diagram built in HTML, shown in an app window before any screenshots. */
-  widget?: { kind: "user-states" | "model-eval"; title: string; caption: string; /** Show after the screenshots instead of before. */ after?: boolean };
+  widget?: CaseWidgetSpec | CaseWidgetSpec[];
+};
+export type CaseWidgetSpec = {
+  kind: "user-states" | "model-eval" | "agent-roadmap";
+  title: string;
+  caption: string;
+  /** Show after the screenshots instead of before. */
+  after?: boolean;
 };
 
 export const caseMedia: Record<string, CaseMedia> = {
@@ -39,12 +46,20 @@ export const caseMedia: Record<string, CaseMedia> = {
         url: "hf-lab/workflow/product-page-checker",
       },
     ],
-    widget: {
-      kind: "model-eval",
-      title: "hf-lab \u00b7 Model eval",
-      caption: "Every model was scored on the same job before it was kept. All open models from Hugging Face, run locally.",
-      after: true,
-    },
+    widget: [
+      {
+        kind: "model-eval",
+        title: "hf-lab \u00b7 Model eval",
+        caption: "Every model was scored on the same job before it was kept. All open models from Hugging Face, run locally.",
+        after: true,
+      },
+      {
+        kind: "agent-roadmap",
+        title: "hf-lab \u00b7 Roadmap",
+        caption: "The road so far: one module at a time, each closed with a score. Then what comes next.",
+        after: true,
+      },
+    ],
   },
   "checkout-auto-registration": {
     screens: [

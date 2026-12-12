@@ -14,6 +14,7 @@ import gTable from "../../public/projects/screens/growth-a-table.jpg";
 import gRules from "../../public/projects/screens/growth-a-rules.jpg";
 import gMatrix from "../../public/projects/screens/growth-b-matrix.jpg";
 import gDrill from "../../public/projects/screens/growth-b-drill.jpg";
+import checkerFlow from "../../public/projects/screens/product-page-checker-flow.jpg";
 import checkoutRegister from "../../public/projects/screens/checkout-register.jpg";
 
 /**
@@ -29,6 +30,16 @@ export type CaseMedia = {
 };
 
 export const caseMedia: Record<string, CaseMedia> = {
+  "product-page-checker": {
+    screens: [
+      {
+        src: checkerFlow,
+        alt: "The checker as an n8n-style workflow: fetch pages, download PDFs, file-name rules, then an AI agent with a Hugging Face model, a trace log and four tools, a verdict switch to flag, clear or human review, and a score against the gold set",
+        caption: "What the pilot does, drawn as an n8n-style workflow. The agent uses a Hugging Face model and four small tools; unclear cases go to a person.",
+        url: "hf-lab/workflow/product-page-checker",
+      },
+    ],
+  },
   "checkout-auto-registration": {
     screens: [
       {

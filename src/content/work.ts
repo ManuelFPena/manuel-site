@@ -66,7 +66,7 @@ export const caseStudies: CaseStudy[] = [
     index: "02",
     title: "A checker that reads the fine print",
     summary: "A self-initiated pilot: open-source AI on a Mac mini checks public Home.ID product pages for wrong or missing documents. Opening the PDF took precision from 38% to 100%, and the biggest lesson was where not to use the model.",
-    tags: ["AI pilot", "Evaluation", "Compliance", "Local AI models"],
+    tags: ["AI agents", "Hugging Face", "Evaluation", "Compliance"],
     role: "Self-initiated pilot: product owner, analyst and builder",
     period: "2026 · Pilot",
     problem: {
@@ -80,14 +80,17 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     myRole: {
-      draft: true,
-      body: "Frame the problem, build the hand-checked gold set, write the checks and judge every result. I owned it end to end, with Claude Code as pair programmer.",
+      body: [
+        "Turn a manual compliance check into a working pilot on the Hugging Face stack: open models from the Hub, run locally with transformers, sentence-transformers and MLX.",
+        "Build an AI agent that opens each flagged PDF with its own tools, decides yes, no or escalate, and logs every step so a content team can follow it.",
+        "Prove it with numbers: a hand-checked gold set, stored as a Hugging Face dataset, scores every version before anything is trusted.",
+      ],
     },
     approach: {
       body: [
         "Rules first, no AI: flag suspect documents from page labels and file names. Fast, but 13 of 21 flags were false alarms.",
         "A gold set of 40 documents, each checked by opening the PDF, so every method gets a real score instead of an impression.",
-        "Then an AI agent: a 7B model opens the PDF with small tools (which models it covers, which languages, EU or UK declaration) and answers yes, no or escalate. Every step is logged.",
+        "Then the agent: Qwen2.5-7B from Hugging Face opens the PDF with small tools (which models it covers, which languages, EU or UK declaration) and answers yes, no or escalate. Every step is logged.",
       ],
     },
     decision: {

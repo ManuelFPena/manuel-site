@@ -14,6 +14,7 @@ import { caseStudies, getCaseStudy } from "@/content/work";
 import { caseMedia, type CaseMedia } from "@/content/screens";
 import { AppWindow, BrowserFrame } from "@/components/BrowserFrame";
 import { UserStateFramework } from "@/components/UserStateFramework";
+import { ModelEval } from "@/components/ModelEval";
 
 type Params = { slug: string };
 
@@ -215,18 +216,23 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
   );
 }
 
+function CaseWidget({ widget, className }: { widget: NonNullable<CaseMedia["widget"]>; className: string }) {
+  return (
+    <figure className={`${className} max-w-[1040px]`}>
+      <AppWindow title={widget.title}>
+        {widget.kind === "user-states" && <UserStateFramework />}
+        {widget.kind === "model-eval" && <ModelEval />}
+      </AppWindow>
+      <figcaption className="mt-3 max-w-[60ch] text-[0.9rem] leading-relaxed text-muted">{widget.caption}</figcaption>
+    </figure>
+  );
+}
+
 function CaseScreens({ media }: { media: CaseMedia }) {
   const [lead, ...rest] = media.screens ?? [];
   return (
     <section aria-label="In the product" className="pb-10 sm:pb-14">
-      {media.widget && (
-        <figure className="mb-8 max-w-[1040px]">
-          <AppWindow title={media.widget.title}>
-            {media.widget.kind === "user-states" && <UserStateFramework />}
-          </AppWindow>
-          <figcaption className="mt-3 max-w-[60ch] text-[0.9rem] leading-relaxed text-muted">{media.widget.caption}</figcaption>
-        </figure>
-      )}
+      {media.widget && !media.widget.after && <CaseWidget widget={media.widget} className="mb-8" />}
       {lead && (
         <figure className="max-w-[960px]">
           <BrowserFrame src={lead.src} alt={lead.alt} url={lead.url} priority />
@@ -245,6 +251,7 @@ function CaseScreens({ media }: { media: CaseMedia }) {
           ))}
         </ul>
       )}
+      {media.widget?.after && <CaseWidget widget={media.widget} className="mt-10" />}
       {media.links && media.links.length > 0 && (
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
           {media.links.map((l) => (

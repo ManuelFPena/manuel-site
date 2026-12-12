@@ -1,6 +1,14 @@
 import { isPrivate, isTodo, type Copy } from "@/content/types";
 
-const hideTodos = process.env.NEXT_PUBLIC_HIDE_TODOS === "1";
+/**
+ * Working notes ("Input needed" tags and "Draft" labels) show only while developing
+ * locally (or with NEXT_PUBLIC_SHOW_TODOS=1). The live site never shows them;
+ * they stay in src/content as background notes.
+ */
+export const showNotes =
+  process.env.NEXT_PUBLIC_HIDE_TODOS !== "1" &&
+  (process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_SHOW_TODOS === "1");
+const hideTodos = !showNotes;
 
 /**
  * Private copy is shown while developing locally (or with NEXT_PUBLIC_SHOW_PRIVATE=1)

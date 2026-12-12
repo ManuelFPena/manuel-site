@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLink } from "@/components/ArrowLink";
 import { Container } from "@/components/Container";
 import { Tags } from "@/components/Tags";
-import { isHidden, showPrivate, Text } from "@/components/Text";
+import { isHidden, showNotes, showPrivate, Text } from "@/components/Text";
 import { isTodo, type CaseSection, type Figure } from "@/content/types";
 import Image from "next/image";
 import { ProjectCover } from "@/components/ProjectCover";
@@ -167,7 +167,7 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
                   <span className="font-mono text-[0.75rem] text-accent">{String(n + 1).padStart(2, "0")}</span>
                   <span className="display text-[1.25rem] leading-none">{section.label}</span>
                 </h2>
-                {section.draft && <p className="eyebrow mt-3 text-todo">Draft · confirm or rewrite</p>}
+                {showNotes && section.draft && <p className="eyebrow mt-3 text-todo">Draft · confirm or rewrite</p>}
               </div>
               <div className="prose-body max-w-[60ch] lg:col-span-8">
                 <SectionBody section={section} />
@@ -328,7 +328,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                     <span className="font-mono text-[0.75rem] text-accent">{String(n + 1).padStart(2, "0")}</span>
                     <span className="display text-[1.25rem] leading-none">{label}</span>
                   </h2>
-                  {section.draft && (
+                  {showNotes && section.draft && (
                     <p className="eyebrow mt-3 text-todo">Draft · confirm or rewrite</p>
                   )}
                 </div>

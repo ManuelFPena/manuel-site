@@ -64,9 +64,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "product-page-checker",
     index: "02",
-    title: "A checker that reads the fine print",
-    summary: "A self-initiated pilot: open-source AI on a Mac mini checks public Home.ID product pages for wrong or missing documents. Opening the PDF took precision from 38% to 100%, and the biggest lesson was where not to use the model.",
-    tags: ["AI agents", "Hugging Face", "Evaluation", "Compliance"],
+    title: "An AI agent that reads the fine print",
+    summary: "A self-initiated pilot: I built a tool-using AI agent on a Hugging Face model that opens product documents, gathers evidence and decides: flag, clear or hand to a person. Every step is traced and every version scored, taking precision from 38% to 100%.",
+    tags: ["AI agents", "Tool use", "Evals", "Hugging Face"],
     role: "Self-initiated pilot: product owner, analyst and builder",
     period: "2026 · Pilot",
     problem: {
@@ -74,40 +74,46 @@ export const caseStudies: CaseStudy[] = [
     },
     context: {
       body: [
-        "Built on my own time, on public Home.ID pages only. Open-source models run locally on a Mac mini, so no data leaves the machine.",
+        "Built on my own time, on public Home.ID pages only. Open-source models from Hugging Face run locally on a Mac mini, so no data leaves the machine.",
         "First market: the Dutch site. 21 product pages, air purifiers and an espresso machine, and every PDF they link.",
-        "Run as a series of modules, each closed with a score: model size, multilingual search, extraction, evaluation, agents.",
+        "Simple rules flagged suspect documents from file names alone, but 13 of 21 flags were false alarms. Someone had to open each PDF.",
       ],
     },
     myRole: {
       body: [
-        "Turn a manual compliance check into a working pilot on the Hugging Face stack: open models from the Hub, run locally with transformers, sentence-transformers and MLX.",
-        "Build an AI agent that opens each flagged PDF with its own tools, decides yes, no or escalate, and logs every step so a content team can follow it.",
-        "Prove it with numbers: a hand-checked gold set, stored as a Hugging Face dataset, scores every version before anything is trusted.",
+        "Build an AI agent that does that work: open the flagged PDF, use tools to collect evidence, and decide yes, no or escalate.",
+        "Make it safe to use: clear limits on what it can do, a person in the loop, and a trace a content team can follow.",
+        "Prove it with evals: a hand-checked gold set, stored as a Hugging Face dataset, scores every version before anything is trusted.",
       ],
     },
     approach: {
       body: [
-        "Rules first, no AI: flag suspect documents from page labels and file names. Fast, but 13 of 21 flags were false alarms.",
-        "A gold set of 40 documents, each checked by opening the PDF, so every method gets a real score instead of an impression.",
-        "Then the agent: Qwen2.5-7B from Hugging Face opens the PDF with small tools (which models it covers, which languages, EU or UK declaration) and answers yes, no or escalate. Every step is logged.",
+        "Agent loop: Qwen2.5-7B-Instruct from Hugging Face, run with MLX, chooses which tool to call next, up to 6 steps per lead.",
+        "Five tools in plain Python: open the document, list the models it covers, find the languages, tell an EU from a UK declaration, read a page.",
+        "Guardrails: the agent can only answer yes, no or escalate. Escalate always goes to a person, and nothing on the site changes without approval.",
+        "Observability: every tool call, result and answer is logged, so each verdict can be replayed and explained. The workflow is drawn above.",
+        "Evals: three agent versions, each scored against the gold set, with every error traced back to a cause.",
       ],
     },
     decision: {
-      body: "Let code decide, and keep the model for what code can’t settle. Three agent versions reached 54% precision at best; the same tools with plain rules reached 100%. I stopped tuning rather than overfit 21 examples, and kept the agent for unusual documents, always escalated to a person.",
+      body: [
+        "Split evidence from judgment. Version 1 found the right facts but flipped the verdict, so from version 2 the agent answers the question and code turns that into the verdict.",
+        "Let code decide what code can check. The agent reached 54% precision at best; the same tools with plain rules reached 100%. The agent now handles the documents rules can’t settle, always with a person behind it.",
+        "Stop tuning on 21 examples. A fourth version would only flatter itself; the next test runs on fresh pages.",
+      ],
     },
     outcome: {
       body: [
-        "Precision on flagged documents from 38% to 100%, with no real issue missed. Nothing changes on the site without a person.",
+        "Precision on flagged documents from 38% to 100%, with no real issue missed.",
         "Found real document errors on live pages, such as a declaration for the wrong market and a manual without Dutch.",
         priv("Specifics: the \u201cEU\u201d declaration on four air purifier pages was a UK (UKCA) file; one manual was the non-EU version with no Dutch."),
-        "Earlier modules tested the parts: 11 of 12 customer questions matched to the right help article across languages, and 112 of 120 product-safety fields right on an unseen test.",
-        "Next: product images, more countries, and a review screen that shows why each document was flagged.",
+        "A clear map of where a small agent fails: negative questions, rules with several conditions, and picking the right tool. That decides where agents go next.",
+        "Next: product images with a vision model, more countries, and a review screen that shows the trace behind each flag.",
       ],
     },
     figures: [
       { value: "38% → 100%", label: "precision on flagged documents" },
-      { value: "40", label: "documents in the hand-checked gold set" },
+      { value: "5", label: "tools the agent can call" },
       { value: "0", label: "real issues missed" },
     ],
   },

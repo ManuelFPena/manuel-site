@@ -191,7 +191,7 @@ const tones: CoverTone[] = ["green", "sand", "ink", "clay"];
 const workCovers: Record<string, ProjectCard["image"]> = {
   "product-page-checker": {
     src: productPageChecker,
-    alt: "Read the document, not the file name: precision on 21 flagged documents. File-name rules 38%, local AI agent 54%, code checks 100%",
+    alt: "An AI agent that reads the fine print: a real trace where the agent calls models() and languages() on a manual, then clears a false alarm. 5 tools, 6 steps max, 3 versions scored, 40-document gold set",
   },
   "checkout-auto-registration": {
     src: checkoutAutoRegistration,

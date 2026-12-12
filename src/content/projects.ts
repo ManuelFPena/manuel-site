@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import fieldStudy from "../../public/projects/visual-instruments-field-study.jpg";
+import viCover from "../../public/projects/visual-instruments-cover.jpg";
 import sequencer from "../../public/projects/visual-instruments-sequencer.jpg";
 import serviceCenters from "../../public/projects/service-center-locator.jpg";
 import homeIdLanding from "../../public/projects/home-id-landing.jpg";
@@ -76,8 +77,7 @@ export const personalProjects: PersonalProject[] = [
     title: "Visual instruments",
     summary: "Small browser instruments where sound and image move together. Knobs, steps and particles.",
     year: "2025",
-    image: { src: fieldStudy, alt: "Field Study: a tape-deck panel with four knobs driving a generative particle field" },
-    interactive: "visual-instruments",
+    image: { src: viCover, alt: "Visual instruments: Field Study in a browser window, a particle field above a tape-deck panel with four knobs" },
     tags: ["Creative coding", "Audio", "Generative visuals"],
     sections: [
       {
@@ -109,7 +109,7 @@ export const personalProjects: PersonalProject[] = [
     title: "The Book of Sauces",
     summary: "Sauces of the world, connected by the ingredients they share. An interactive map.",
     year: "2026",
-    image: { src: saucesCover, alt: "Book of Sauces map: Pesto outlined around basil, hard cheese, pine nuts, garlic and olive oil, circles sized by price" },
+    image: { src: saucesCover, alt: "The Book of Sauces in a browser window: Pesto open on the ingredient map, with its five ingredients and their prices" },
     tags: ["Data visualization", "Cooking", "Prototype"],
     link: { href: "https://book-of-sauces.vercel.app/sauce/chermoula", label: "Open the live app" },
     sections: [
@@ -150,7 +150,7 @@ export const personalProjects: PersonalProject[] = [
     title: "MAPALAB",
     summary: "A personal systematic investing desk run by a team of AI agents, with one owner who decides: data, signals, risk and a daily brief.",
     year: "Ongoing",
-    image: { src: mapalabCover, alt: "MAPALAB Team flow view: the Chief of Staff routes work to agent roles and decisions flow to the owner. Example tasks" },
+    image: { src: mapalabCover, alt: "MAPALAB in an app window: the Team flow view, where the Chief of Staff routes work to agent roles and decisions flow to the owner. Example tasks" },
     tags: ["AI agents", "Data engineering", "Systematic investing"],
     sections: [
       {

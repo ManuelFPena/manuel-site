@@ -26,21 +26,21 @@ import {
 } from "@/content/bookOfSauces";
 
 /** The book's own palette: blue ink on paper. Same in light and dark mode, like a printed page. */
-export const bookPalette = {
+const bookPalette = {
   "--sm-paper": "#f5f0e4",
   "--sm-paper-2": "#efe8d8",
   "--sm-ink": "#1f3d8f",
-  "--sm-ink-soft": "#5a6fae",
+  "--sm-ink-soft": "#5065a3", // darkened from #5a6fae for AA contrast on paper
   "--sm-ink-faint": "#b9c1da",
   "--sm-fill": "#d7def0",
   "--sm-accent": "#c4472c",
   "--sm-text": "#22283a",
-  "--sm-muted": "#6b6f7c",
+  "--sm-muted": "#636672", // darkened from #6b6f7c for AA contrast on paper
   "--sm-rule": "#d9d0bb",
 } as CSSProperties;
 
 /** Faint ruled lines, like a notebook page. */
-export const ruled: CSSProperties = {
+const ruled: CSSProperties = {
   backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 31px, rgba(31,61,143,.06) 31px 32px)",
 };
 
@@ -125,7 +125,7 @@ export function SauceMap() {
         {/* Map */}
         <div className="min-w-0" style={ruled}>
           <div className="flex flex-wrap items-center gap-1.5 px-4 pt-4 sm:px-5" role="group" aria-label="Contents">
-            <span className="mr-1 font-serif text-[1rem] italic text-[var(--sm-ink-soft)]">Contents</span>
+            <span className="mr-1 text-base italic text-[var(--sm-ink-soft)]">Contents</span>
             {SAUCES.map((s) => {
               const on = s.id === sauce;
               const wasPrev = s.id === prev && !on;
@@ -135,7 +135,7 @@ export function SauceMap() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => openSauce(s.id)}
-                  className={`rounded-full border px-2.5 py-0.5 font-serif text-[0.88rem] transition-colors ${
+                  className={`rounded-full border px-2.5 py-0.5 text-sm transition-colors ${
                     on
                       ? "border-[var(--sm-ink)] bg-[var(--sm-ink)] text-[var(--sm-paper)]"
                       : `border-[var(--sm-ink-faint)] text-[var(--sm-ink)] hover:border-[var(--sm-ink)] ${wasPrev ? "border-dashed !border-[var(--sm-ink)]" : ""}`
@@ -224,7 +224,7 @@ export function SauceMap() {
                   <text
                     y={r + 17}
                     textAnchor="middle"
-                    className="pointer-events-none font-serif italic"
+                    className="pointer-events-none italic"
                     fontSize={19}
                     fontWeight={sel || curSet.has(id) ? 600 : 400}
                     fill={sel ? "var(--sm-accent)" : "var(--sm-ink)"}
@@ -243,7 +243,7 @@ export function SauceMap() {
               (() => {
                 const [lx, ly] = outlineLabelAt(ingredientsOf(prv), metric, true);
                 return (
-                  <text x={lx} y={ly} textAnchor="middle" className="font-serif italic" fontSize={24} fill="var(--sm-ink-soft)">
+                  <text x={lx} y={ly} textAnchor="middle" className="italic" fontSize={24} fill="var(--sm-ink-soft)">
                     {prv.name.toLowerCase()}
                   </text>
                 );
@@ -252,7 +252,7 @@ export function SauceMap() {
               (() => {
                 const [lx, ly] = outlineLabelAt(ingredientsOf(cur), metric);
                 return (
-                  <text x={lx} y={ly} textAnchor="middle" className="font-serif italic" fontSize={26} fontWeight={600} fill="var(--sm-ink)">
+                  <text x={lx} y={ly} textAnchor="middle" className="italic" fontSize={26} fontWeight={600} fill="var(--sm-ink)">
                     {cur.name.toLowerCase()}
                   </text>
                 );
@@ -260,7 +260,7 @@ export function SauceMap() {
           </svg>
 
           {/* Size view + legend */}
-          <div className="mx-4 mb-4 grid grid-cols-1 gap-3 rounded-md border border-[var(--sm-rule)] bg-[var(--sm-paper)]/90 p-3 text-[0.82rem] sm:mx-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-x-5">
+          <div className="mx-4 mb-4 grid grid-cols-1 gap-3 rounded-md border border-[var(--sm-rule)] bg-[var(--sm-paper)]/90 p-3 text-sm sm:mx-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-x-5">
             <div
               role="group"
               aria-label="Size circles by"
@@ -272,7 +272,7 @@ export function SauceMap() {
                   type="button"
                   aria-pressed={metric === k}
                   onClick={() => chooseMetric(k)}
-                  className={`px-3 py-1 font-serif text-[0.85rem] ${
+                  className={`px-3 py-1 text-sm ${
                     metric === k ? "bg-[var(--sm-ink)] text-[var(--sm-paper)]" : "text-[var(--sm-ink)]"
                   }`}
                 >
@@ -284,8 +284,8 @@ export function SauceMap() {
               <p className="max-w-[34ch] leading-snug">
                 A larger circle means: <b>{M.biggerMeans.toLowerCase()}</b>.
                 {isIllustrative(metric) && (
-                  <span className="mt-1 block text-[0.72rem] italic text-[var(--sm-muted)]">
-                    <span className="mr-1 rounded-sm bg-[#f3d9c9] px-1.5 py-px font-mono not-italic text-[#8a2f1b]">ILLUSTRATIVE</span>
+                  <span className="mt-1 block text-2xs italic text-[var(--sm-muted)]">
+                    <span className="mr-1 rounded-sm bg-[#f3d9c9] px-1.5 py-px not-italic text-[#8a2f1b]">ILLUSTRATIVE</span>
                     placeholder numbers, not real data yet
                   </span>
                 )}
@@ -327,8 +327,8 @@ export function SauceMap() {
           className="border-t border-[var(--sm-rule)] bg-[var(--sm-paper-2)] p-4 sm:p-5 lg:max-h-[46rem] lg:overflow-auto lg:border-l lg:border-t-0"
         >
           <div className="mb-5 rounded-md border border-[var(--sm-rule)] bg-[var(--sm-paper)] p-3">
-            <h3 className="font-serif text-[1.05rem] italic text-[var(--sm-ink)]">Try the path</h3>
-            <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-[0.86rem] leading-snug">
+            <h3 className="text-lg italic text-[var(--sm-ink)]">Try the path</h3>
+            <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-sm leading-snug">
               <li className={stepClass("pesto")}>Open <b>Pesto</b> from the contents.</li>
               <li className={stepClass("garlic")}>Select <b>garlic</b>, the ingredient pesto shares most widely.</li>
               <li className={stepClass("chimi")}>Follow garlic to <b>Chimichurri</b> in its entry below.</li>
@@ -338,19 +338,19 @@ export function SauceMap() {
 
           {!cur && !ing && (
             <div>
-              <h3 className="font-serif text-[1.35rem] italic text-[var(--sm-ink)]">How to read this book</h3>
-              <p className="mt-2 text-[0.92rem] leading-relaxed">
+              <h3 className="text-2xl italic text-[var(--sm-ink)]">How to read this book</h3>
+              <p className="mt-2 text-md leading-relaxed">
                 Each circle is an <b>ingredient</b>. Each sauce is a group of ingredients from one recipe. Lines join
                 ingredients that appear in the same sauce.
               </p>
-              <p className="mt-2 text-[0.92rem] leading-relaxed">
+              <p className="mt-2 text-md leading-relaxed">
                 Open a sauce to outline it. Select an ingredient to see every sauce that uses it. The map never moves, so a
                 shared ingredient stays in place as you go.
               </p>
               <button
                 type="button"
                 onClick={() => openSauce("pesto")}
-                className="mt-3 rounded-full bg-[var(--sm-ink)] px-4 py-1.5 font-serif text-[0.92rem] text-[var(--sm-paper)]"
+                className="mt-3 rounded-full bg-[var(--sm-ink)] px-4 py-1.5 text-md text-[var(--sm-paper)]"
               >
                 Start with pesto
               </button>
@@ -359,21 +359,21 @@ export function SauceMap() {
 
           {cur && (
             <div>
-              <p className="font-serif text-[0.95rem] italic text-[var(--sm-ink-soft)]">Sauce</p>
-              <h3 className="font-serif text-[1.6rem] font-semibold leading-tight">{cur.full}</h3>
-              <p className="text-[0.86rem] italic text-[var(--sm-muted)]">{cur.origin}</p>
-              {cur.notes && <p className="mt-2 text-[0.9rem] leading-relaxed">{cur.notes}.</p>}
+              <p className="text-base-sm italic text-[var(--sm-ink-soft)]">Sauce</p>
+              <h3 className="text-4xl font-semibold leading-tight">{cur.full}</h3>
+              <p className="text-sm italic text-[var(--sm-muted)]">{cur.origin}</p>
+              {cur.notes && <p className="mt-2 text-md leading-relaxed">{cur.notes}.</p>}
               {prv &&
                 (() => {
                   const shared = coreOf(cur).filter((i) => coreOf(prv).includes(i));
                   return shared.length > 0 ? (
-                    <p className="my-3 border-l-[3px] border-[var(--sm-accent)] bg-[var(--sm-paper)] px-2.5 py-2 text-[0.88rem]">
+                    <p className="my-3 border-l-[3px] border-[var(--sm-accent)] bg-[var(--sm-paper)] px-2.5 py-2 text-sm">
                       Shares <b>{shared.map((i) => INGREDIENTS[i].name.toLowerCase()).join(", ")}</b> with {prv.name}.
                       Everything else is its own.
                     </p>
                   ) : null;
                 })()}
-              <p className="mt-3 font-serif text-[0.95rem] italic text-[var(--sm-ink-soft)]">
+              <p className="mt-3 text-base-sm italic text-[var(--sm-ink-soft)]">
                 Ingredients ({cur.ingredients.length})
               </p>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -382,7 +382,7 @@ export function SauceMap() {
                     key={i.node}
                     type="button"
                     onClick={() => selectIng(i.node)}
-                    className={`rounded border px-2 py-0.5 text-[0.85rem] ${
+                    className={`rounded border px-2 py-0.5 text-sm ${
                       i.node === ing
                         ? "border-[var(--sm-accent)] bg-[var(--sm-accent)] text-white"
                         : "border-[var(--sm-ink-faint)] bg-[var(--sm-paper)] text-[var(--sm-ink)] hover:border-[var(--sm-ink)]"
@@ -393,7 +393,7 @@ export function SauceMap() {
                   </button>
                 ))}
               </div>
-              <p className="mt-3 text-[0.78rem] italic leading-snug text-[var(--sm-muted)]">
+              <p className="mt-3 text-xs italic leading-snug text-[var(--sm-muted)]">
                 {cur.source ? (
                   <>
                     Recipe source:{" "}
@@ -416,14 +416,14 @@ export function SauceMap() {
               const others = SAUCES_OF[ing];
               return (
                 <div className={cur ? "mt-5 border-t border-[var(--sm-rule)] pt-4" : ""}>
-                  <p className="font-serif text-[0.95rem] italic text-[var(--sm-ink-soft)]">Ingredient</p>
-                  <h3 className="font-serif text-[1.6rem] font-semibold leading-tight text-[var(--sm-accent)]">{I.name}</h3>
-                  <p className="text-[0.84rem] italic text-[var(--sm-muted)]">
+                  <p className="text-base-sm italic text-[var(--sm-ink-soft)]">Ingredient</p>
+                  <h3 className="text-4xl font-semibold leading-tight text-[var(--sm-accent)]">{I.name}</h3>
+                  <p className="text-sm italic text-[var(--sm-muted)]">
                     {I.products.length > 0 && <>Covers {I.products.join(", ")} · </>}
                     {I.aliases.length > 0 ? <>Also listed as {I.aliases.join(", ")}</> : "One name across all recipes"} · form:{" "}
                     {I.form}
                   </p>
-                  <p className="mt-3 font-serif text-[0.95rem] italic text-[var(--sm-ink-soft)]">
+                  <p className="mt-3 text-base-sm italic text-[var(--sm-ink-soft)]">
                     Appears in {others.length} sauce{others.length > 1 ? "s" : ""}
                   </p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -432,7 +432,7 @@ export function SauceMap() {
                         key={s}
                         type="button"
                         onClick={() => openSauce(s)}
-                        className={`rounded border px-2 py-0.5 text-[0.85rem] ${
+                        className={`rounded border px-2 py-0.5 text-sm ${
                           s === sauce
                             ? "border-[var(--sm-ink)] bg-[var(--sm-ink)] text-[var(--sm-paper)]"
                             : "border-[var(--sm-ink-faint)] bg-[var(--sm-paper)] text-[var(--sm-ink)] hover:border-[var(--sm-ink)]"
@@ -442,10 +442,10 @@ export function SauceMap() {
                       </button>
                     ))}
                   </div>
-                  <p className="mt-3 font-serif text-[0.95rem] italic text-[var(--sm-ink-soft)]">Data behind the circle size</p>
-                  <table className="mt-1 w-full border-collapse text-[0.8rem]">
+                  <p className="mt-3 text-base-sm italic text-[var(--sm-ink-soft)]">Data behind the circle size</p>
+                  <table className="mt-1 w-full border-collapse text-xs">
                     <thead>
-                      <tr className="text-left text-[0.68rem] uppercase tracking-[0.04em] text-[var(--sm-muted)]">
+                      <tr className="text-left text-2xs uppercase tracking-[0.04em] text-[var(--sm-muted)]">
                         <th className="border-b border-[var(--sm-rule)] py-1 pr-2 font-semibold">View</th>
                         <th className="border-b border-[var(--sm-rule)] py-1 pr-2 font-semibold">Value</th>
                         <th className="border-b border-[var(--sm-rule)] py-1 font-semibold">Basis</th>

@@ -2,8 +2,11 @@
 
 /* ------------------------------------------------------------------
    Design tokens
-   Restrained neutral palette, one accent (deep green).
+   Restrained neutral palette, one accent (steel blue).
    Dark mode follows the visitor's system setting; no toggle needed.
+   Documented in docs/design-system/03-design-tokens.md.
+   The password page (functions/_middleware.js) keeps its own copy of
+   this palette: change both together.
    ------------------------------------------------------------------ */
 :root {
   /* Palette: navy #272643, white #ffffff, mint #e3f6f5, aqua #bae8e8, steel blue #2c698d */
@@ -19,6 +22,11 @@
   --todo-bg: #fbf1d9;
   --private: #b4233c;
   --private-bg: #fbe4e8;
+  /* Chips and highlights in case widgets */
+  --tint: #e3f6f5;
+  --negative: #8a2a3d;
+  --negative-bg: #f6dfe3;
+  --negative-rule: #d9a3ae;
   color-scheme: light;
 }
 
@@ -36,6 +44,10 @@
     --todo-bg: #2a2416;
     --private: #ff8fa3;
     --private-bg: #2e161b;
+    --tint: #2c4f5c;
+    --negative: #ffc9d3;
+    --negative-bg: #4a2430;
+    --negative-rule: #d9a3ae;
     color-scheme: dark;
   }
 }
@@ -53,10 +65,44 @@
   --color-todo-bg: var(--todo-bg);
   --color-private: var(--private);
   --color-private-bg: var(--private-bg);
+  --color-tint: var(--tint);
+  --color-negative: var(--negative);
+  --color-negative-bg: var(--negative-bg);
+  --color-negative-rule: var(--negative-rule);
 
+  /* One typeface: Overused Grotesk, loaded as --font-brand in layout.tsx */
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   Type scale. Use text-2xs … text-10xl; no one-off text-[Xrem] sizes.
+   Tailwind's default sizes are removed so only these exist.
+   Line height is set per element (leading-*), not by the size.
+   ------------------------------------------------------------------ */
+@theme {
+  --text-*: initial;
+  --text-2xs: 0.72rem; /* micro labels: Private, table headers, address bar */
+  --text-xs: 0.78rem; /* indices, tags, widget tables */
+  --text-sm: 0.85rem; /* eyebrow, small UI, footer meta */
+  --text-md: 0.92rem; /* links, captions, step text */
+  --text-base-sm: 0.96rem; /* secondary text: summaries, role lines */
+  --text-base: 1rem; /* body */
+  --text-lg: 1.08rem; /* lead paragraph, intro from sm */
+  --text-xl: 1.2rem; /* step and principle titles */
+  --text-2xl: 1.3rem; /* card and item titles, case section labels */
+  --text-3xl: 1.5rem; /* chapter titles, card titles from sm */
+  --text-4xl: 1.6rem; /* section heading (mobile), mobile menu */
+  --text-5xl: 1.9rem; /* section heading (sm) */
+  --text-6xl: 2.1rem; /* section heading (lg), page title (mobile), figures */
+  --text-7xl: 2.6rem; /* page title (sm), cover mark */
+  --text-8xl: 2.8rem; /* hero (sm) */
+  --text-9xl: 3rem; /* page title (lg) */
+  --text-10xl: 3.4rem; /* hero (lg) */
+
+  /* Windows and panels */
+  --radius-window: 10px;
+  --radius-panel: 14px;
+  --shadow-window: 0 1px 2px rgba(39, 38, 67, 0.06), 0 18px 40px -18px rgba(39, 38, 67, 0.35);
 }
 
 @layer base {
@@ -89,16 +135,16 @@
 }
 
 @layer components {
-  /* Small uppercase mono label used for section markers and metadata */
+  /* Small accent label used for section markers and metadata */
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     font-weight: 600;
     line-height: 1.4;
     color: var(--accent);
   }
 
-  /* Display headings in the serif */
+  /* Display headings: heavier weight, tight tracking; size set per element */
   .display {
     font-family: var(--font-sans);
     font-weight: 640;
@@ -108,7 +154,7 @@
 
   /* Long-form text */
   .prose-body {
-    font-size: 1rem;
+    font-size: var(--text-base);
     line-height: 1.65;
     color: var(--muted);
   }

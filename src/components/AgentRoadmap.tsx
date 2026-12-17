@@ -29,18 +29,18 @@ function Column({ label, steps, state }: { label: string; steps: Step[]; state: 
     state === "done"
       ? "bg-accent border-accent"
       : state === "now"
-        ? "bg-bg border-accent ring-4 ring-[#bae8e8] dark:ring-[#2c4f5c]"
+        ? "bg-bg border-accent ring-4 ring-accent-soft"
         : "bg-bg border-muted";
   return (
     <div>
-      <p className="text-[0.75rem] font-semibold text-accent">{label}</p>
+      <p className="text-xs font-semibold text-accent">{label}</p>
       <ol className="mt-3 border-l-2 border-rule pl-5">
         {steps.map((s) => (
           <li key={s.title} className="relative pb-4 last:pb-0">
             <span aria-hidden="true" className={`absolute -left-[27px] top-1 h-3 w-3 rounded-full border-2 ${dot}`} />
-            <p className="text-[0.7rem] text-muted">{s.when}</p>
-            <p className="text-[0.85rem] font-semibold text-ink">{s.title}</p>
-            <p className="text-[0.8rem] leading-snug text-muted">{s.detail}</p>
+            <p className="text-2xs text-muted">{s.when}</p>
+            <p className="text-sm font-semibold text-ink">{s.title}</p>
+            <p className="text-xs leading-snug text-muted">{s.detail}</p>
           </li>
         ))}
       </ol>

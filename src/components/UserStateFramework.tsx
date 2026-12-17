@@ -6,12 +6,12 @@
 type State = { name: string; group: "not" | "foundational" | "advancing"; tone: string };
 
 const states: State[] = [
-  { name: "Churned", group: "not", tone: "bg-[#f6dfe3] text-[#8a2a3d] dark:bg-[#4a2430] dark:text-[#ffc9d3]" },
-  { name: "Unengaged", group: "not", tone: "bg-[#f6dfe3] text-[#8a2a3d] dark:bg-[#4a2430] dark:text-[#ffc9d3]" },
-  { name: "New", group: "foundational", tone: "bg-[#e3f6f5] text-[#272643] dark:bg-[#2c4f5c] dark:text-[#e3f6f5]" },
-  { name: "Re-engaged", group: "advancing", tone: "bg-[#bae8e8] text-[#272643] dark:bg-[#2c698d] dark:text-white" },
-  { name: "Engaged", group: "advancing", tone: "bg-[#2c698d] text-white" },
-  { name: "Loyal", group: "advancing", tone: "bg-[#272643] text-white dark:bg-[#e3f6f5] dark:text-[#272643]" },
+  { name: "Churned", group: "not", tone: "bg-negative-bg text-negative" },
+  { name: "Unengaged", group: "not", tone: "bg-negative-bg text-negative" },
+  { name: "New", group: "foundational", tone: "bg-tint text-ink" },
+  { name: "Re-engaged", group: "advancing", tone: "bg-accent-soft text-ink" },
+  { name: "Engaged", group: "advancing", tone: "bg-accent text-bg" },
+  { name: "Loyal", group: "advancing", tone: "bg-ink text-bg" },
 ];
 
 type Row = { label: string; cells: (string | string[] | { span: number; value: string | string[] })[] };
@@ -69,26 +69,26 @@ function Cell({ value }: { value: string | string[] }) {
 export function UserStateFramework() {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[860px] border-collapse text-left text-[0.8rem] leading-snug">
+      <table className="w-full min-w-[860px] border-collapse text-left text-xs leading-snug">
         <caption className="sr-only">HomeID app user-state framework: six states from churned to loyal, with objective, key actions and success metrics</caption>
         <thead>
-          <tr className="text-[0.72rem] font-semibold">
+          <tr className="text-2xs font-semibold">
             <th className="w-[13%] p-2" />
-            <th colSpan={2} className="border-b-2 border-[#d9a3ae] p-2 text-center text-[#8a2a3d] dark:text-[#ffc9d3]">Not activated</th>
+            <th colSpan={2} className="border-b-2 border-negative-rule p-2 text-center text-negative">Not activated</th>
             <th className="border-b-2 border-rule p-2 text-center text-accent">Activated · foundational</th>
             <th colSpan={3} className="border-b-2 border-accent p-2 text-center text-accent">Activated · advancing</th>
           </tr>
-          <tr className="text-[0.72rem] text-muted">
+          <tr className="text-2xs text-muted">
             <th className="p-2 font-medium">Targeting</th>
             <td colSpan={2} className="p-2" />
             <td className="p-2 text-center">Single channel, single actions</td>
             <td colSpan={3} className="p-2 text-center">Cross-channel, multi-step campaigns, inferred preferences</td>
           </tr>
           <tr>
-            <th className="p-2 text-[0.72rem] font-medium text-muted">State</th>
+            <th className="p-2 text-2xs font-medium text-muted">State</th>
             {states.map((s) => (
               <th key={s.name} className="p-1">
-                <span className={`block rounded-md px-2 py-1.5 text-center text-[0.8rem] font-semibold ${s.tone}`}>{s.name}</span>
+                <span className={`block rounded-md px-2 py-1.5 text-center text-xs font-semibold ${s.tone}`}>{s.name}</span>
               </th>
             ))}
           </tr>
@@ -96,7 +96,7 @@ export function UserStateFramework() {
         <tbody>
           {rows.map((r) => (
             <tr key={r.label} className="border-t border-rule align-top">
-              <th scope="row" className="p-2 text-[0.75rem] font-semibold text-ink">{r.label}</th>
+              <th scope="row" className="p-2 text-xs font-semibold text-ink">{r.label}</th>
               {r.cells.map((c, i) =>
                 typeof c === "object" && !Array.isArray(c) ? (
                   <td key={i} colSpan={c.span} className="p-2 text-muted">

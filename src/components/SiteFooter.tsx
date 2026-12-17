@@ -1,13 +1,7 @@
-import { contact, site } from "@/content/site";
+import { contactHref, contactLinks, site } from "@/content/site";
 import { isTodo } from "@/content/types";
 import { Container } from "./Container";
 import { TodoTag } from "./Text";
-
-const links: { label: string; value: (typeof contact)["email"]; kind: "email" | "url" }[] = [
-  { label: "Email", value: contact.email, kind: "email" },
-  { label: "LinkedIn", value: contact.linkedin, kind: "url" },
-  { label: "GitHub", value: contact.github, kind: "url" },
-];
 
 const display = (v: string, kind: "email" | "url") =>
   kind === "email" ? v : v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -21,11 +15,11 @@ export function SiteFooter() {
           <p className="eyebrow lg:pt-2">Contact</p>
         </div>
         <div className="lg:col-span-9">
-          <h2 id="contact-heading" className="display max-w-[24ch] text-[1.6rem] leading-[1.15] sm:text-[1.9rem]">
+          <h2 id="contact-heading" className="display max-w-[24ch] text-4xl leading-[1.15] sm:text-5xl">
             Working on a hard product problem? Let&rsquo;s talk.
           </h2>
           <dl className="mt-8 grid grid-cols-1 gap-y-5 border-t border-rule pt-6 sm:grid-cols-3 sm:gap-x-8">
-            {links.map(({ label, value, kind }) => (
+            {contactLinks.map(({ label, value, kind }) => (
               <div key={label} className="min-w-0">
                 <dt className="eyebrow">{label}</dt>
                 <dd className="mt-1.5">
@@ -33,11 +27,12 @@ export function SiteFooter() {
                     <TodoTag note={value.todo} />
                   ) : (
                     <a
-                      href={kind === "email" ? `mailto:${value}` : value}
+                      href={contactHref(value, kind)}
                       {...(kind === "url" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="link-underline break-words pb-0.5 text-[0.98rem] text-ink hover:text-accent"
+                      className="link-underline break-words pb-0.5 text-base-sm text-ink hover:text-accent"
                     >
                       {display(value, kind)}
+                      {kind === "url" && <span className="sr-only"> (opens in a new tab)</span>}
                     </a>
                   )}
                 </dd>
@@ -47,7 +42,7 @@ export function SiteFooter() {
         </div>
       </Container>
       <div className="border-t border-rule">
-        <Container className="flex items-center justify-between gap-4 py-5 text-[0.8rem] text-faint">
+        <Container className="flex items-center justify-between gap-4 py-5 text-xs text-faint">
           <p>
             © {year} {site.name}
           </p>

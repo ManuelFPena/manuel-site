@@ -32,8 +32,8 @@ export default function ThinkingPage() {
                     {dateFmt.format(new Date(p.date))}
                   </time>
                   <div>
-                    <h3 className="display text-[1.3rem] leading-tight">{p.title}</h3>
-                    <p className="mt-1 text-[0.95rem] text-muted">{p.summary}</p>
+                    <h3 className="display text-2xl leading-tight">{p.title}</h3>
+                    <p className="mt-1 text-base-sm text-muted">{p.summary}</p>
                   </div>
                 </li>
               ))}
@@ -56,8 +56,8 @@ export default function ThinkingPage() {
               >
                 <p className="eyebrow pt-1.5 text-accent">{w.topic}</p>
                 <div>
-                  <h3 className="display text-[1.3rem] leading-tight text-ink/80">{w.title}</h3>
-                  <p className="mt-1 max-w-[56ch] text-[0.95rem] text-muted">{w.line}</p>
+                  <h3 className="display text-2xl leading-tight text-ink/80">{w.title}</h3>
+                  <p className="mt-1 max-w-[56ch] text-base-sm text-muted">{w.line}</p>
                 </div>
               </li>
             ))}

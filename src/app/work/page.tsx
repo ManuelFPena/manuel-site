@@ -19,7 +19,7 @@ export default function WorkPage() {
       </PageIntro>
       <Container className="pb-14 lg:pb-20">
         <ProjectGrid projects={projects} showFilter headingLevel="h2" />
-        <p className="mt-10 max-w-[60ch] text-[0.82rem] leading-relaxed text-faint">
+        <p className="mt-10 max-w-[60ch] text-sm leading-relaxed text-faint">
           Confidential figures, systems and names are left out on purpose.
         </p>
       </Container>

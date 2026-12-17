@@ -1,5 +1,6 @@
 Case studies removed from the site on 17 Nov 2026 (no decision, outcome or cover yet).
 To restore, paste a block back into the caseStudies array in src/content/work.ts.
+Note: their index values (03, 04) are now used by live cases; give a restored case the next free index.
 
   {
     slug: "ecommerce-analytics-optimization",

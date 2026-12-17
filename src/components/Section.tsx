@@ -2,12 +2,11 @@ import type { ReactNode } from "react";
 import { Container } from "./Container";
 
 /**
- * Editorial section: a numbered label in a narrow left column,
+ * Editorial section: a label in a narrow left column (sticky on large screens),
  * heading and content in the wide right column. Stacks on mobile.
  */
 export function Section({
   id,
-  index,
   label,
   title,
   intro,
@@ -15,7 +14,6 @@ export function Section({
   className = "",
 }: {
   id?: string;
-  index?: string;
   label: string;
   title?: ReactNode;
   intro?: ReactNode;
@@ -33,7 +31,7 @@ export function Section({
         </div>
         <div className="lg:col-span-9">
           {title && (
-            <h2 id={headingId} className="display max-w-[24ch] text-[1.6rem] leading-[1.15] sm:text-[1.9rem] lg:text-[2.1rem]">
+            <h2 id={headingId} className="display max-w-[24ch] text-4xl leading-[1.15] sm:text-5xl lg:text-6xl">
               {title}
             </h2>
           )}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
 import { Container } from "./Container";
 
@@ -10,16 +10,32 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  // Close the mobile menu on navigation and on Escape.
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
+  // Close the mobile menu on navigation.
   useEffect(() => setOpen(false), [pathname]);
+
+  // While the menu is open: lock scrolling, move focus into the menu, make the page
+  // behind it inert so Tab stays in header and menu, and close on Escape.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const behind = [document.getElementById("main"), document.getElementById("contact")].filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    behind.forEach((el) => (el.inert = true));
+    panel.current?.querySelector<HTMLElement>("a")?.focus();
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      behind.forEach((el) => (el.inert = false));
     };
   }, [open]);
 
@@ -36,12 +52,12 @@ export function SiteHeader() {
       </a>
       <Container className="flex h-14 items-center justify-between sm:h-16">
         <Link href="/" className="group flex items-baseline gap-3" aria-label={`${site.name}, home`}>
-          <span className="font-serif text-[1.1rem] tracking-[-0.01em]">{site.name}</span>
+          <span className="text-lg tracking-[-0.01em]">{site.name}</span>
           <span className="eyebrow hidden md:inline">{site.location}</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-6 text-[0.9rem]">
+          <ul className="flex items-center gap-6 text-md">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -59,6 +75,7 @@ export function SiteHeader() {
         </nav>
 
         <button
+          ref={menuButton}
           type="button"
           className="eyebrow -mr-2 p-2 text-ink md:hidden"
           aria-expanded={open}
@@ -74,6 +91,7 @@ export function SiteHeader() {
       {/* Mobile menu */}
     <div
       id="mobile-nav"
+      ref={panel}
       hidden={!open}
       className="fixed inset-x-0 bottom-0 top-14 z-50 overflow-y-auto bg-bg sm:top-16 md:hidden"
     >
@@ -88,7 +106,7 @@ export function SiteHeader() {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`flex items-baseline py-4 ${isActive(item.href) ? "text-accent" : "text-ink"}`}
                 >
-                  <span className="display text-[1.6rem] leading-none">{item.label}</span>
+                  <span className="display text-4xl leading-none">{item.label}</span>
                 </Link>
               </li>
             ))}

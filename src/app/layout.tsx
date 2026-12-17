@@ -5,11 +5,11 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";
 import "./globals.css";
 
-/** Overused Grotesk (SIL OFL 1.1, RandomMaerks), variable 300 to 900. */
+/** Overused Grotesk (SIL OFL 1.1, RandomMaerks), variable 200 to 900. */
 const brand = localFont({
   src: "./fonts/OverusedGrotesk.woff2",
   variable: "--font-brand",
-  weight: "300 900",
+  weight: "200 900",
   display: "swap",
 });
 
@@ -36,8 +36,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#11110e" },
+    // Same as --bg in globals.css
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1b31" },
   ],
 };
 

@@ -41,7 +41,7 @@ export const kindLabel: Record<ProjectKind, string> = {
 };
 
 /** Colour pairs for generated covers. Kept muted so they sit next to real screenshots. */
-export type CoverTone = "green" | "sand" | "clay" | "ink";
+export type CoverTone = "navy" | "mint" | "aqua" | "steel";
 
 export type ProjectCard = {
   slug: string;
@@ -53,8 +53,6 @@ export type ProjectCard = {
   tone?: CoverTone;
   /** Short word or two drawn large on a generated cover. */
   mark?: string;
-  /** A live, animated cover instead of an image. */
-  interactive?: "book-of-sauces" | "visual-instruments";
 };
 
 export type PersonalProject = ProjectCard & {
@@ -186,7 +184,7 @@ export const personalProjects: PersonalProject[] = [
 ];
 
 /** Commercial case studies as cards. Generated covers until real visuals are added. */
-const tones: CoverTone[] = ["green", "sand", "ink", "clay"];
+const tones: CoverTone[] = ["navy", "mint", "steel", "aqua"];
 /** Real screenshots for work cards, by case-study slug. Others keep a generated cover. */
 const workCovers: Record<string, ProjectCard["image"]> = {
   "product-page-checker": {

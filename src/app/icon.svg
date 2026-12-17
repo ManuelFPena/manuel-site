@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="6" fill="#16150f"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#f7f6f2" letter-spacing="-1">MF</text>
-  <rect x="14" y="50" width="36" height="2" fill="#86c7ab"/>
+  <!-- "MF" in Overused Grotesk (weight 640) as outlines; navy, mint and aqua from the site palette -->
+  <rect width="64" height="64" rx="6" fill="#272643"/>
+  <path fill="#e3f6f5" d="M25.57 39.59 30.38 26.17V39.59H34.47V20.41H28.35L23.74 33.94L18.98 20.41H13V39.59H17.1V26.17L21.88 39.59ZM51 20.41H36.87V39.59H40.97V32.67H50.15V28.97H40.97V24.24H51Z"/>
+  <rect x="14" y="45.6" width="36" height="2" fill="#bae8e8"/>
 </svg>

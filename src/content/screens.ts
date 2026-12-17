@@ -29,11 +29,13 @@ export type CaseMedia = {
   widget?: CaseWidgetSpec | CaseWidgetSpec[];
 };
 export type CaseWidgetSpec = {
-  kind: "user-states" | "model-eval" | "agent-roadmap";
+  kind: "user-states" | "model-eval" | "agent-roadmap" | "page-audit-demo";
   title: string;
   caption: string;
   /** Show after the screenshots instead of before. */
   after?: boolean;
+  /** Local only: shown in `npm run dev`, removed from builds. Its files live in public/private/ (gitignored). */
+  private?: boolean;
 };
 
 export const caseMedia: Record<string, CaseMedia> = {
@@ -47,6 +49,13 @@ export const caseMedia: Record<string, CaseMedia> = {
       },
     ],
     widget: [
+      {
+        kind: "page-audit-demo",
+        title: "hf-lab \u00b7 Page audit demo",
+        caption: "Call to action that opens the page audit demo. Specific defects, so local only for now.",
+        after: true,
+        private: true,
+      },
       {
         kind: "model-eval",
         title: "hf-lab \u00b7 Model eval",

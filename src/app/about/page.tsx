@@ -53,7 +53,7 @@ export default function AboutPage() {
       </Section>
 
       <Section label="Where I have worked">
-        <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-[2.3fr_1fr_1fr_1fr]" aria-label="Where I have worked">
+        <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-3 lg:grid-cols-[2.3fr_1fr_1fr_1fr_1fr]" aria-label="Where I have worked">
           {employers.map((c) => (
             <li key={c.name} className="flex flex-col">
               <div className="flex h-9 items-center text-ink">

@@ -27,4 +27,5 @@ export const employers: { name: string; sector: string; logo?: Logo; brands?: { 
   { name: "adidas", sector: "App & e\u2011commerce analytics", logo: { src: "/logos/adidas.svg", ratio: 74.4 / 44, label: "adidas" } },
   { name: "Under Armour", sector: "DTC e\u2011commerce analytics", logo: { src: "/logos/under-armour.png", ratio: 800 / 455, label: "Under Armour" } },
   { name: "Banreservas", sector: "Banking BI", logo: { src: "/logos/banreservas.png", ratio: 564 / 525, label: "Banreservas" } },
+  { name: "Orange", sector: "Financial controlling", logo: { src: "/logos/orange.svg", ratio: 1, label: "Orange" } },
 ];

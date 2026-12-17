@@ -69,7 +69,7 @@ Note: the cover is shown on a personal page only if it has no embed and no galle
 
 ### About `/about/`
 [`src/app/about/page.tsx`](../../src/app/about/page.tsx)
-PageIntro "I make unclear problems clear enough to build and measure." with portrait → 01 How I work (two paragraphs) → 02 What I bring (Clarity, Connected data, Measurement, Delivery) → 03 Where I have worked (Versuni with Philips, Saeco, Senseo; adidas; Under Armour; Banreservas, as logos) → links to Selected work and Roles and dates.
+PageIntro "I make unclear problems clear enough to build and measure." with portrait → How I work (two paragraphs) → What I bring (Clarity, Connected data, Measurement, Delivery) → Where I have worked (Versuni with Philips, Saeco, Senseo; adidas; Under Armour; Banreservas; Orange, as logos) → links to Selected work and Roles and dates.
 Content in [`src/content/about.ts`](../../src/content/about.ts).
 
 ### Experience `/experience/`

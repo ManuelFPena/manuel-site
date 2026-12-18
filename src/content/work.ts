@@ -135,8 +135,11 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     myRole: {
-      draft: true,
-      body: "Close the coverage gap without thinning the documentation. I framed the problem as coverage, set a staged plan, defined how coverage is measured, and delivered it with engineering sprint by sprint.",
+      body: [
+        "Design a measurement framework that shows how complete product coverage really is.",
+        "Build gap analytics to detect which products are missing data or documents.",
+        "Report progress as gaps close, so every sprint has a clear target.",
+      ],
     },
     approach: {
       body: [
@@ -414,8 +417,11 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     decision: {
-      draft: true,
-      body: "Treat product registration and connectivity as engagement drivers, not admin. Owners of connected appliances were far more likely to be loyal, so we pushed registration and marketing opt-in instead of blanket campaigns, and sized win-back by the churned users we could still reach.",
+      body: [
+        "Use the framework as the baseline for how the app’s user engine moves, state by state.",
+        "Work on every success metric, and always read them year on year and quarter on quarter.",
+        "Make it the standard view of the app in the Digital business’s quarterly business reviews (QBRs).",
+      ],
     },
     outcome: {
       body: [

@@ -113,6 +113,7 @@ export const chapters: Chapter[] = [
         title: "Financial Control Senior Analyst",
         org: "Orange · Santo Domingo",
         bullets: [
+          "Started as Financial Control Analyst and was promoted to Senior Analyst.",
           "Measured the cost results of marketing strategies and plans.",
           "Recommended corrective actions on cost and volume efficiency, so targets were met at the best possible ROI.",
         ],

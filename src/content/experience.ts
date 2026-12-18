@@ -96,7 +96,7 @@ export const chapters: Chapter[] = [
   },
   {
     label: "Foundations",
-    theme: "Business intelligence, performance and segmentation.",
+    theme: "Financial control, business intelligence, performance and segmentation.",
     roles: [
       {
         period: "Jun 2015 – Jul 2018",
@@ -107,6 +107,17 @@ export const chapters: Chapter[] = [
           "Worked with external partners to scale BI infrastructure and insights.",
         ],
         focus: ["Business intelligence", "Segmentation", "Team lead"],
+      },
+      {
+        period: "Sep 2013 – Dec 2014",
+        title: "Financial Control Senior Analyst",
+        org: "Orange · Santo Domingo",
+        bullets: [
+          "Started as Financial Control Analyst and was promoted to Senior Analyst.",
+          "Measured the cost results of marketing strategies and plans.",
+          "Recommended corrective actions on cost and volume efficiency, so targets were met at the best possible ROI.",
+        ],
+        focus: ["Financial control", "Marketing ROI", "Cost efficiency"],
       },
     ],
   },

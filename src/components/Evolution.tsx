@@ -17,11 +17,11 @@ export function Evolution() {
               style={last ? undefined : { opacity: 0.15 + i * 0.2 }}
             />
             <div className="mt-4 flex items-baseline justify-between">
-              <span className="font-mono text-[0.75rem] text-accent">{s.step}</span>
+              <span className="text-xs text-accent">{s.step}</span>
               {last && <span className="eyebrow text-accent">Now</span>}
             </div>
-            <h3 className="display mt-2 text-[1.2rem] leading-[1.2]">{s.label}</h3>
-            <p className="mt-1.5 text-[0.92rem] leading-relaxed text-muted">{s.text}</p>
+            <h3 className="display mt-2 text-xl leading-[1.2]">{s.label}</h3>
+            <p className="mt-1.5 text-md leading-relaxed text-muted">{s.text}</p>
           </li>
         );
       })}

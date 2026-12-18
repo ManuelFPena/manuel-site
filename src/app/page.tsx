@@ -6,7 +6,7 @@ import { Principles } from "@/components/Principles";
 import { Section } from "@/components/Section";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { projects } from "@/content/projects";
-import { contact, site } from "@/content/site";
+import { contactHref, contactLinks, site } from "@/content/site";
 import { isTodo } from "@/content/types";
 
 const personJsonLd = {
@@ -37,28 +37,24 @@ export default function HomePage() {
 
         <div className="mt-8 grid grid-cols-1 gap-y-10 lg:mt-10 lg:grid-cols-12 lg:gap-x-12">
           <div className="lg:col-span-8">
-            <h1 className="display max-w-[18ch] text-[2.1rem] leading-[1.08] sm:text-[2.75rem] lg:text-[3.4rem]">
-              I build digital products with data, technology and{" "}
-              consumer insight.
+            <h1 className="display max-w-[18ch] text-6xl leading-[1.08] sm:text-8xl lg:text-10xl">
+              {site.tagline}
             </h1>
-            <p className="mt-6 max-w-[52ch] text-[1.02rem] leading-relaxed text-muted sm:text-[1.1rem]">
+            <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-muted sm:text-lg">
               Ten years across analytics, data products and e-commerce. I turn fragmented data and unclear problems into
               products teams can ship and measure.
             </p>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.85rem]" aria-label="Contact">
-              {[
-                { label: "Email", value: contact.email, href: (v: string) => `mailto:${v}` },
-                { label: "LinkedIn", value: contact.linkedin, href: (v: string) => v },
-                { label: "GitHub", value: contact.github, href: (v: string) => v },
-              ].map(({ label, value, href }) =>
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Contact">
+              {contactLinks.map(({ label, value, kind }) =>
                 isTodo(value) ? null : (
                   <li key={label}>
                     <a
-                      href={href(value)}
-                      {...(label === "Email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                      href={contactHref(value, kind)}
+                      {...(kind === "url" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="link-underline pb-0.5 text-accent hover:text-ink"
                     >
                       {label}
+                      {kind === "url" && <span className="sr-only"> (opens in a new tab)</span>}
                     </a>
                   </li>
                 ),
@@ -74,7 +70,7 @@ export default function HomePage() {
           <div className="lg:col-span-4">
             <p className="eyebrow mb-3">Where I work</p>
             <ul
-              className="flex flex-wrap gap-x-3 gap-y-1 font-serif text-[1.05rem] lg:block lg:border-t lg:border-rule lg:text-[1.1rem]"
+              className="flex flex-wrap gap-x-3 gap-y-1 text-lg lg:block lg:border-t lg:border-rule"
               aria-label="Disciplines"
             >
               {site.disciplines.map((d, i) => (
@@ -82,7 +78,7 @@ export default function HomePage() {
                   key={d}
                   className="flex items-baseline gap-2 leading-tight lg:gap-3 lg:border-b lg:border-rule lg:py-2.5 lg:leading-none"
                 >
-                  <span aria-hidden="true" className={`font-mono text-[0.8rem] text-accent lg:w-3 ${i === 0 ? "hidden lg:inline" : ""}`}>
+                  <span aria-hidden="true" className={`text-xs text-accent lg:w-3 ${i === 0 ? "hidden lg:inline" : ""}`}>
                     {i === 0 ? "" : "×"}
                   </span>
                   {d}
@@ -93,15 +89,15 @@ export default function HomePage() {
         </div>
       </Container>
 
-      <Section id="thread" index="01" label="The thread" title="From reading the data to owning the decision.">
+      <Section id="thread" label="The thread" title="From reading the data to owning the decision.">
         <Evolution />
       </Section>
 
-      <Section id="work" index="02" label="Selected work" title="Work and things I build for fun.">
+      <Section id="work" label="Selected work" title="Work and things I build for fun.">
         <ProjectGrid projects={projects} />
       </Section>
 
-      <Section id="principles" index="03" label="How I work" title="Five principles.">
+      <Section id="principles" label="How I work" title="Five principles.">
         <Principles />
       </Section>
     </>

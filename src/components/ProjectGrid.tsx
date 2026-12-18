@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { kindLabel, type ProjectCard, type ProjectKind } from "@/content/projects";
+import { Mat } from "./Mat";
 import { ProjectCover } from "./ProjectCover";
 import { Text } from "./Text";
 
@@ -44,7 +45,7 @@ export function ProjectGrid({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(f.value)}
-                className={`rounded-sm border px-3 py-1.5 font-mono text-[0.8rem] transition-colors ${
+                className={`rounded-sm border px-3 py-1.5 text-xs transition-colors ${
                   active ? "border-ink bg-ink text-bg" : "border-rule text-muted hover:border-ink hover:text-ink"
                 }`}
               >
@@ -54,18 +55,23 @@ export function ProjectGrid({
           })}
         </div>
       )}
+      {showFilter && (
+        <p className="sr-only" aria-live="polite">
+          {`Showing ${visible.length} ${visible.length === 1 ? "project" : "projects"}`}
+        </p>
+      )}
 
       <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-12">
         {visible.map((p, i) => (
           <li key={p.slug}>
             <Link href={`/work/${p.slug}/`} className="group block">
-              <div className="border border-rule bg-surface p-2.5 transition-colors group-hover:border-ink sm:p-3">
+              <Mat className="transition-colors group-hover:border-ink">
                 <div className="overflow-hidden">
                   <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
                     <ProjectCover project={p} priority={i < 2} />
                   </div>
                 </div>
-              </div>
+              </Mat>
               <div className="mt-4 flex items-baseline justify-between gap-4">
                 <span className={`eyebrow ${p.kind === "personal" ? "text-accent" : ""}`}>{kindLabel[p.kind]}</span>
                 {p.year && (
@@ -74,11 +80,11 @@ export function ProjectGrid({
                   </span>
                 )}
               </div>
-              <Heading className="display mt-2 text-[1.3rem] leading-[1.15] transition-colors group-hover:text-accent sm:text-[1.45rem]">
+              <Heading className="display mt-2 text-2xl leading-[1.15] transition-colors group-hover:text-accent sm:text-3xl">
                 {p.title}
               </Heading>
-              <p className="mt-1.5 max-w-[48ch] text-[0.95rem] leading-relaxed text-muted">{p.summary}</p>
-              <span className="mt-3 inline-flex items-center gap-2 text-[0.88rem] font-medium text-ink">
+              <p className="mt-1.5 max-w-[48ch] text-base-sm leading-relaxed text-muted">{p.summary}</p>
+              <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-ink">
                 <span className="link-underline pb-0.5">View project</span>
               </span>
             </Link>

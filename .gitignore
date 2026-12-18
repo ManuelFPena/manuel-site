@@ -5,3 +5,9 @@ out
 next-env.d.ts
 .env*.local
 .sync-export.tgz
+
+# Private, local-only demos (never committed, never deployed; removed from out/ after each build)
+public/private/
+
+# Local working files from Claude sessions
+Claude outputs/

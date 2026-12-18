@@ -6,6 +6,8 @@ export const site = {
   location: "Amsterdam",
   /** Same title and profile as the CV (CV_Manuel_Fernandez.pdf, 27 Nov 2026). */
   headline: "Product Manager · Data Products & Commercial Analytics",
+  /** The Home hero headline, also used on the social share image. */
+  tagline: "I build digital products with data, technology and consumer insight.",
   profile:
     "Product Manager building data products and commercial analytics. I turn fragmented data and unclear problems into capabilities teams can build on: from lifecycle frameworks and CDPs to a post-purchase platform in 57 countries.",
   /** Set NEXT_PUBLIC_SITE_URL in production so canonical and OG URLs are absolute. */
@@ -40,6 +42,16 @@ export const contact: {
   github: "https://github.com/ManuelFPena",
   cv: todo("Optional: link to a PDF CV"),
 };
+
+/** The contact links shown in the Home hero and the footer, in this order. */
+export const contactLinks: { label: string; value: string | Todo; kind: "email" | "url" }[] = [
+  { label: "Email", value: contact.email, kind: "email" },
+  { label: "LinkedIn", value: contact.linkedin, kind: "url" },
+  { label: "GitHub", value: contact.github, kind: "url" },
+];
+
+/** href for a contact link: mailto for email, the URL otherwise. */
+export const contactHref = (value: string, kind: "email" | "url") => (kind === "email" ? `mailto:${value}` : value);
 
 /** The central narrative, used on Home and About. */
 export const evolution = [

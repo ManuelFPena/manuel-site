@@ -1,7 +1,8 @@
 /**
  * A piece of copy that is either final text, or a marker for something
  * Manuel still needs to supply. Markers render as a visible "Input needed"
- * tag until filled in (hide them all with NEXT_PUBLIC_HIDE_TODOS=1).
+ * tag while working locally and are removed from production builds
+ * (see showTodos in components/Text.tsx).
  */
 export type Todo = { todo: string };
 

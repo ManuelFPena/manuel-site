@@ -7,6 +7,10 @@
  * environment variable, never in this repo.
  *
  * If SITE_PASSWORD is not set, the site stays locked (fail closed).
+ *
+ * The login page keeps its own copy of the site palette (src/app/globals.css):
+ * change both together. It uses the system font, not Overused Grotesk, to keep
+ * this response small.
  */
 const COOKIE = "mf_access";
 const MAX_AGE = 60 * 60 * 24 * 30;

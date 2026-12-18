@@ -70,10 +70,10 @@ export function ModelEval() {
   return (
     <div className="space-y-6 p-4 sm:p-6">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[820px] border-collapse text-left text-[0.8rem] leading-snug">
+        <table className="w-full min-w-[820px] border-collapse text-left text-xs leading-snug">
           <caption className="sr-only">Model eval: jobs, open models from Hugging Face, how they run, scores and what was kept</caption>
           <thead>
-            <tr className="border-b-2 border-accent text-[0.72rem] font-semibold text-accent">
+            <tr className="border-b-2 border-accent text-2xs font-semibold text-accent">
               <th className="p-2">Job</th>
               <th className="p-2">Model (Hugging Face)</th>
               <th className="p-2">Runs on</th>
@@ -90,8 +90,8 @@ export function ModelEval() {
                 <td className="p-2 font-semibold text-ink">{r.score}</td>
                 <td className="p-2">
                   <span
-                    className={`inline-block rounded-md px-2 py-1 text-[0.75rem] font-semibold ${
-                      r.kept ? "bg-[#e3f6f5] text-[#2c698d] dark:bg-[#2c4f5c] dark:text-[#e3f6f5]" : "bg-surface text-muted"
+                    className={`inline-block rounded-md px-2 py-1 text-xs font-semibold ${
+                      r.kept ? "bg-tint text-accent" : "bg-surface text-muted"
                     }`}
                   >
                     {r.verdict}
@@ -102,9 +102,9 @@ export function ModelEval() {
           </tbody>
         </table>
       </div>
-      <div className="grid grid-cols-1 gap-6 border-t border-rule pt-5 text-[0.85rem] leading-relaxed sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 border-t border-rule pt-5 text-sm leading-relaxed sm:grid-cols-2">
         <div>
-          <p className="text-[0.75rem] font-semibold text-accent">Why these models</p>
+          <p className="text-xs font-semibold text-accent">Why these models</p>
           <ul className="mt-2 list-disc space-y-1.5 pl-4 text-muted marker:text-accent">
             {why.map((w) => (
               <li key={w}>{w}</li>
@@ -112,7 +112,7 @@ export function ModelEval() {
           </ul>
         </div>
         <div>
-          <p className="text-[0.75rem] font-semibold text-accent">Next to explore</p>
+          <p className="text-xs font-semibold text-accent">Next to explore</p>
           <ul className="mt-2 list-disc space-y-1.5 pl-4 text-muted marker:text-accent">
             {next.map((w) => (
               <li key={w}>{w}</li>

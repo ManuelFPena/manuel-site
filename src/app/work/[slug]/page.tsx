@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { ArrowLink } from "@/components/ArrowLink";
 import { Container } from "@/components/Container";
 import { Tags } from "@/components/Tags";
-import { isHidden, showNotes, showPrivate, Text } from "@/components/Text";
+import { isHidden, showPrivate, showTodos, Text } from "@/components/Text";
 import { isTodo, type CaseSection, type Figure } from "@/content/types";
 import Image from "next/image";
+import { Mat } from "@/components/Mat";
 import { ProjectCover } from "@/components/ProjectCover";
 import { SauceMap } from "@/components/sauces/SauceMap";
 import { getPersonalProject, kindLabel, personalProjects, projects, type PersonalProject } from "@/content/projects";
@@ -16,6 +17,7 @@ import { AppWindow, BrowserFrame } from "@/components/BrowserFrame";
 import { UserStateFramework } from "@/components/UserStateFramework";
 import { ModelEval } from "@/components/ModelEval";
 import { AgentRoadmap } from "@/components/AgentRoadmap";
+import type { ReactNode } from "react";
 
 type Params = { slug: string };
 
@@ -76,14 +78,75 @@ function Figures({ figures }: { figures: Figure[] }) {
           className={`border-t pt-4 ${f.private ? "border-dashed border-private" : "border-ink"}`}
         >
           <dt className="sr-only">{f.label}</dt>
-          <dd className="display text-[2rem] leading-none text-ink">{f.value}</dd>
-          <dd className="mt-2 text-[0.92rem] leading-snug text-muted">
+          <dd className="display text-6xl leading-none text-ink">{f.value}</dd>
+          <dd className="mt-2 text-md leading-snug text-muted">
             {f.label}
-            {f.private && <span className="ml-2 font-mono text-[0.72rem] text-private">Private</span>}
+            {f.private && <span className="ml-2 text-2xs text-private">Private</span>}
           </dd>
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Breadcrumb, title, summary and a three-cell meta row. Shared by case and personal project pages. */
+function ProjectHeader({
+  crumb,
+  title,
+  summary,
+  meta,
+}: {
+  crumb: string;
+  title: string;
+  summary: string;
+  meta: { label: string; value: ReactNode }[];
+}) {
+  return (
+    <>
+      <nav aria-label="Breadcrumb" className="eyebrow">
+        <Link href="/work/" className="link-underline pb-0.5 hover:text-ink">
+          Work
+        </Link>
+        <span aria-hidden="true"> / </span>
+        <span className="text-accent">{crumb}</span>
+      </nav>
+      <h1 className="display mt-4 max-w-[20ch] text-6xl leading-[1.08] sm:text-7xl lg:text-9xl">{title}</h1>
+      <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-muted sm:text-lg">{summary}</p>
+
+      <dl className="mt-8 grid max-w-[860px] grid-cols-1 border-t border-rule sm:grid-cols-3">
+        {meta.map((m, i) => (
+          <div
+            key={m.label}
+            className={
+              i === 0
+                ? "border-b border-rule py-4 sm:border-b-0 sm:pr-6"
+                : i === meta.length - 1
+                  ? "py-4 sm:pl-6"
+                  : "border-b border-rule py-4 sm:border-b-0 sm:px-6"
+            }
+          >
+            <dt className="eyebrow">{m.label}</dt>
+            <dd className="mt-2 text-base-sm">{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
+/** One numbered row of a project page: number and label on the left, text on the right. */
+function NumberedRow({ n, label, draft, children }: { n: number; label: string; draft?: boolean; children: ReactNode }) {
+  return (
+    <li className="grid grid-cols-1 gap-y-3 border-t border-rule py-6 lg:grid-cols-12 lg:gap-x-12 lg:py-8">
+      <div className="lg:col-span-3">
+        <h2 className="flex items-baseline gap-3">
+          <span className="text-xs text-accent">{String(n).padStart(2, "0")}</span>
+          <span className="display text-2xl leading-none">{label}</span>
+        </h2>
+        {draft && showTodos && <p className="eyebrow mt-3 text-todo">Draft · confirm or rewrite</p>}
+      </div>
+      <div className="prose-body max-w-[60ch] lg:col-span-9">{children}</div>
+    </li>
   );
 }
 
@@ -100,7 +163,7 @@ function NextLinks({ slug }: { slug: string }) {
       <ArrowLink href="/work/">All work</ArrowLink>
       <Link href={`/work/${next.slug}/`} className="group sm:text-right">
         <span className="eyebrow block">Next project</span>
-        <span className="display mt-1.5 block text-[1.25rem] leading-tight transition-colors group-hover:text-accent">
+        <span className="display mt-1.5 block text-2xl leading-tight transition-colors group-hover:text-accent">
           {next.title}
         </span>
       </Link>
@@ -113,34 +176,16 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
   return (
     <article>
       <Container className="pb-8 pt-10 sm:pb-10 sm:pt-14 lg:pt-20">
-        <nav aria-label="Breadcrumb" className="eyebrow">
-          <Link href="/work/" className="link-underline pb-0.5 hover:text-ink">
-            Work
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span className="text-accent">{kindLabel[p.kind]}</span>
-        </nav>
-        <h1 className="display mt-4 max-w-[20ch] text-[2.1rem] leading-[1.08] sm:text-[2.6rem] lg:text-[3rem]">
-          {p.title}
-        </h1>
-        <p className="mt-4 max-w-[52ch] text-[1.02rem] leading-relaxed text-muted sm:text-[1.1rem]">{p.summary}</p>
-
-        <dl className="mt-8 grid max-w-[860px] grid-cols-1 border-t border-rule sm:grid-cols-3">
-          <div className="border-b border-rule py-4 sm:border-b-0 sm:pr-6">
-            <dt className="eyebrow">Type</dt>
-            <dd className="mt-2 text-[0.98rem]">{kindLabel[p.kind]}</dd>
-          </div>
-          <div className="border-b border-rule py-4 sm:border-b-0 sm:px-6">
-            <dt className="eyebrow">Year</dt>
-            <dd className="mt-2 text-[0.98rem]">{p.year ? <Text value={p.year} /> : "Ongoing"}</dd>
-          </div>
-          <div className="py-4 sm:pl-6">
-            <dt className="eyebrow">Focus</dt>
-            <dd className="mt-2">
-              <Tags items={p.tags} />
-            </dd>
-          </div>
-        </dl>
+        <ProjectHeader
+          crumb={kindLabel[p.kind]}
+          title={p.title}
+          summary={p.summary}
+          meta={[
+            { label: "Type", value: kindLabel[p.kind] },
+            { label: "Year", value: p.year ? <Text value={p.year} /> : "Ongoing" },
+            { label: "Focus", value: <Tags items={p.tags} /> },
+          ]}
+        />
 
         {/* A working embed comes first; with a gallery, the screenshots below do the job; otherwise the cover. */}
         {p.embed === "book-of-sauces" && (
@@ -149,30 +194,18 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
           </div>
         )}
         {!p.embed && !p.gallery?.length && (
-          <div className="mt-8 max-w-[860px] border border-rule bg-surface p-2.5 sm:p-3">
+          <Mat className="mt-8 max-w-[860px]">
             <ProjectCover project={p} priority />
-          </div>
+          </Mat>
         )}
       </Container>
 
       <Container className="pb-14 lg:pb-20">
         <ol className="border-b border-rule">
           {p.sections.map((section, n) => (
-            <li
-              key={section.label}
-              className="grid grid-cols-1 gap-y-3 border-t border-rule py-6 lg:grid-cols-12 lg:gap-x-12 lg:py-8"
-            >
-              <div className="lg:col-span-3">
-                <h2 className="flex items-baseline gap-3">
-                  <span className="font-mono text-[0.75rem] text-accent">{String(n + 1).padStart(2, "0")}</span>
-                  <span className="display text-[1.25rem] leading-none">{section.label}</span>
-                </h2>
-                {showNotes && section.draft && <p className="eyebrow mt-3 text-todo">Draft · confirm or rewrite</p>}
-              </div>
-              <div className="prose-body max-w-[60ch] lg:col-span-8">
-                <SectionBody section={section} />
-              </div>
-            </li>
+            <NumberedRow key={section.label} n={n + 1} label={section.label} draft={section.draft}>
+              <SectionBody section={section} />
+            </NumberedRow>
           ))}
         </ol>
 
@@ -186,7 +219,7 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
                       <Image src={g.src} alt={g.alt} placeholder="blur" sizes="(min-width: 1024px) 960px, 100vw" className="block h-auto w-full" />
                     </AppWindow>
                   ) : (
-                    <div className="border border-rule bg-surface p-2.5 sm:p-3">
+                    <Mat>
                       <Image
                         src={g.src}
                         alt={g.alt}
@@ -194,7 +227,7 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
                         sizes="(min-width: 640px) 50vw, 100vw"
                         className={g.wide ? "h-auto w-full" : "aspect-[4/3] h-auto w-full object-cover"}
                       />
-                    </div>
+                    </Mat>
                   )}
                   <figcaption className="eyebrow mt-3">{g.caption}</figcaption>
                 </figure>
@@ -207,6 +240,7 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
           <div className="mt-8">
             <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="link-underline pb-0.5 font-medium">
               {p.link.label} <span aria-hidden="true" className="text-accent">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         )}
@@ -217,7 +251,43 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
   );
 }
 
+const DEMO_URL = "/private/page-audit/index.html";
+
+/** Call to action for the private page audit demo. Local only (see screens.ts `private`). */
+function DemoCta({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+  return (
+    <aside className={`${className} max-w-[960px] rounded-panel border border-rule bg-surface p-5 sm:p-7`}>
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="max-w-[52ch]">
+          <p className="eyebrow">
+            Live demo{" "}
+            <span className="ml-1 rounded-sm bg-private-bg px-1 text-2xs text-private outline-1 outline-dashed outline-private">Private</span>
+          </p>
+          <h2 className="display mt-2 text-3xl leading-[1.1] sm:text-4xl">
+            {compact ? "See it run on a real page" : "Watch the agent audit a real product page"}
+          </h2>
+          {!compact && (
+            <p className="mt-2 text-base-sm leading-relaxed text-muted">
+              Scroll through a live Dutch product page while each finding pins itself to the exact spot, then get the fix list.
+            </p>
+          )}
+        </div>
+        <a
+          href={DEMO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-accent px-5 py-3 text-base-sm font-semibold text-bg transition-transform hover:-translate-y-0.5 sm:self-center"
+        >
+          Open the demo <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+    </aside>
+  );
+}
+
 function CaseWidget({ widget, className }: { widget: CaseWidgetSpec; className: string }) {
+  if (widget.kind === "page-audit-demo") return <DemoCta className={className} />;
   return (
     <figure className={`${className} max-w-[1040px]`}>
       <AppWindow title={widget.title}>
@@ -225,21 +295,21 @@ function CaseWidget({ widget, className }: { widget: CaseWidgetSpec; className: 
         {widget.kind === "model-eval" && <ModelEval />}
         {widget.kind === "agent-roadmap" && <AgentRoadmap />}
       </AppWindow>
-      <figcaption className="mt-3 max-w-[60ch] text-[0.9rem] leading-relaxed text-muted">{widget.caption}</figcaption>
+      <figcaption className="mt-3 max-w-[60ch] text-md leading-relaxed text-muted">{widget.caption}</figcaption>
     </figure>
   );
 }
 
 function CaseScreens({ media }: { media: CaseMedia }) {
   const [lead, ...rest] = media.screens ?? [];
-  const widgets = media.widget ? (Array.isArray(media.widget) ? media.widget : [media.widget]) : [];
+  const widgets = (media.widget ? (Array.isArray(media.widget) ? media.widget : [media.widget]) : []).filter((w) => !w.private || showPrivate);
   return (
     <section aria-label="In the product" className="pb-10 sm:pb-14">
       {widgets.filter((w) => !w.after).map((w) => <CaseWidget key={w.kind} widget={w} className="mb-8" />)}
       {lead && (
         <figure className="max-w-[960px]">
           <BrowserFrame src={lead.src} alt={lead.alt} url={lead.url} priority />
-          <figcaption className="mt-3 max-w-[60ch] text-[0.9rem] leading-relaxed text-muted">{lead.caption}</figcaption>
+          <figcaption className="mt-3 max-w-[60ch] text-md leading-relaxed text-muted">{lead.caption}</figcaption>
         </figure>
       )}
       {rest.length > 0 && (
@@ -248,7 +318,7 @@ function CaseScreens({ media }: { media: CaseMedia }) {
             <li key={s.caption}>
               <figure>
                 <BrowserFrame src={s.src} alt={s.alt} url={s.url} sizes="(min-width: 640px) 480px, 100vw" />
-                <figcaption className="mt-3 text-[0.9rem] leading-relaxed text-muted">{s.caption}</figcaption>
+                <figcaption className="mt-3 text-md leading-relaxed text-muted">{s.caption}</figcaption>
               </figure>
             </li>
           ))}
@@ -258,7 +328,7 @@ function CaseScreens({ media }: { media: CaseMedia }) {
       {media.links && media.links.length > 0 && (
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
           {media.links.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link-underline pb-0.5 text-[0.95rem] font-medium text-accent">
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link-underline pb-0.5 text-base-sm font-medium text-accent">
               {l.label} <span aria-hidden="true">↗</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
@@ -279,68 +349,32 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   return (
     <article>
       <Container className="pb-8 pt-10 sm:pb-10 sm:pt-14 lg:pt-20">
-        <nav aria-label="Breadcrumb" className="eyebrow">
-          <Link href="/work/" className="link-underline pb-0.5 hover:text-ink">
-            Work
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span className="text-accent">{c.index}</span>
-        </nav>
-        <h1 className="display mt-4 max-w-[20ch] text-[2.1rem] leading-[1.08] sm:text-[2.6rem] lg:text-[3rem]">
-          {c.title}
-        </h1>
-        <p className="mt-4 max-w-[52ch] text-[1.02rem] leading-relaxed text-muted sm:text-[1.1rem]">{c.summary}</p>
-
-        <dl className="mt-8 grid max-w-[860px] grid-cols-1 border-t border-rule sm:grid-cols-3">
-          <div className="border-b border-rule py-4 sm:border-b-0 sm:pr-6">
-            <dt className="eyebrow">Role</dt>
-            <dd className="mt-2 text-[0.98rem]">
-              <Text value={c.role} />
-            </dd>
-          </div>
-          <div className="border-b border-rule py-4 sm:border-b-0 sm:px-6">
-            <dt className="eyebrow">Period</dt>
-            <dd className="mt-2 text-[0.98rem]">
-              <Text value={c.period} />
-            </dd>
-          </div>
-          <div className="py-4 sm:pl-6">
-            <dt className="eyebrow">Focus</dt>
-            <dd className="mt-2">
-              <Tags items={c.tags} />
-            </dd>
-          </div>
-        </dl>
+        <ProjectHeader
+          crumb={c.index}
+          title={c.title}
+          summary={c.summary}
+          meta={[
+            { label: "Role", value: <Text value={c.role} /> },
+            { label: "Period", value: <Text value={c.period} /> },
+            { label: "Focus", value: <Tags items={c.tags} /> },
+          ]}
+        />
       </Container>
 
       <Container className="pb-14 lg:pb-20">
         {caseMedia[c.slug] && <CaseScreens media={caseMedia[c.slug]} />}
         <ol className="border-b border-rule">
-          {sections.map(({ key, label }, n) => {
-            const section = c[key];
-            return (
-              <li
-                key={key}
-                className="grid grid-cols-1 gap-y-3 border-t border-rule py-6 lg:grid-cols-12 lg:gap-x-12 lg:py-8"
-              >
-                <div className="lg:col-span-3">
-                  <h2 className="flex items-baseline gap-3">
-                    <span className="font-mono text-[0.75rem] text-accent">{String(n + 1).padStart(2, "0")}</span>
-                    <span className="display text-[1.25rem] leading-none">{label}</span>
-                  </h2>
-                  {showNotes && section.draft && (
-                    <p className="eyebrow mt-3 text-todo">Draft · confirm or rewrite</p>
-                  )}
-                </div>
-                <div className="prose-body max-w-[60ch] lg:col-span-8">
-                  {key === "outcome" && c.figures && <Figures figures={c.figures} />}
-                  <SectionBody section={section} />
-                </div>
-              </li>
-            );
-          })}
+          {sections.map(({ key, label }, n) => (
+            <NumberedRow key={key} n={n + 1} label={label} draft={c[key].draft}>
+              {key === "outcome" && c.figures && <Figures figures={c.figures} />}
+              <SectionBody section={c[key]} />
+            </NumberedRow>
+          ))}
         </ol>
 
+        {showPrivate && caseMedia[c.slug]?.widget && [caseMedia[c.slug].widget].flat().some((w) => w?.kind === "page-audit-demo") && (
+          <DemoCta className="mt-10" compact />
+        )}
         <NextLinks slug={c.slug} />
       </Container>
     </article>

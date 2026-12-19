@@ -342,7 +342,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "service-center-locator",
     index: "08",
     title: "Find a repair centre near you",
-    summary: "A self-service repair map on Home.ID that replaced a PDF list: 108 centres in Italy, then more countries. Fewer calls to consumer care, more appliances repaired.",
+    summary: "A self-service repair map on Home.ID that replaced a PDF list: 108 centres in Italy, now also live in Argentina, Turkey, Hungary and the Czech Republic. Fewer calls to consumer care, more appliances repaired.",
     tags: ["Consumer care", "Self-service", "Repair"],
     role: "Product Manager, Versuni",
     period: "2026",
@@ -352,7 +352,7 @@ export const caseStudies: CaseStudy[] = [
     context: {
       body: [
         "Part of Home.ID, the post-purchase site for Philips home appliances.",
-        "Launched in Italy, with 108 authorised repair centres on one map, then rolled out to other countries.",
+        "Launched in Italy, with 108 authorised repair centres on one map. Now also live in Argentina, Turkey, Hungary and the Czech Republic.",
         "Every “where can I get this repaired” call is a cost, and a repair the network might not get.",
       ],
     },
@@ -382,7 +382,10 @@ export const caseStudies: CaseStudy[] = [
         "Repair: a visible network sends more work to authorised centres, which makes repairing an easier choice than replacing.",
       ],
     },
-    figures: [{ value: "108", label: "repair centres on the map in Italy" }],
+    figures: [
+      { value: "108", label: "repair centres on the map in Italy" },
+      { value: "5", label: "countries live: Italy, Argentina, Turkey, Hungary, Czech Republic" },
+    ],
   },
   {
     slug: "app-user-states",

@@ -10,6 +10,8 @@ import Image from "next/image";
 import { Mat } from "@/components/Mat";
 import { ProjectCover } from "@/components/ProjectCover";
 import { SauceMap } from "@/components/sauces/SauceMap";
+import { LiveMapEmbed } from "@/components/LiveMapEmbed";
+import sargassoPoster from "../../../../public/projects/screens/sargasso-rd-macao-risk.jpg";
 import { getPersonalProject, kindLabel, personalProjects, projects, type PersonalProject } from "@/content/projects";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { caseMedia, type CaseMedia, type CaseWidgetSpec } from "@/content/screens";
@@ -191,6 +193,17 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
         {p.embed === "book-of-sauces" && (
           <div className="mt-8">
             <SauceMap />
+          </div>
+        )}
+        {p.embed === "sargazo-rd" && (
+          <div className="mt-8">
+            <LiveMapEmbed
+              src="/demos/sargazo-rd/#macao"
+              title="Sargazo RD"
+              poster={sargassoPoster}
+              posterAlt="Sargazo RD with Playa Macao selected: regional risk, beach status and the latest satellite read"
+            />
+            <p className="eyebrow mt-3">The working map, with data up to 18 Dec 2026. Spanish interface.</p>
           </div>
         )}
         {!p.embed && !p.gallery?.length && (

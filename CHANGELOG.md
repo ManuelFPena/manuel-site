@@ -6,6 +6,7 @@ Versions of manuel-site, newest first. Each version is a git tag; every push to 
 
 - New personal project: **Sargazo RD** (`/work/sargasso-rd/`). A coast map of the Dominican Republic with NOAA regional sargassum risk and Sentinel-2 satellite reads per beach. Framed cover and three screens (whole coast, Playa Macao risk, Playa Macao satellite).
 - Work page: new **Geospatial** filter next to All / Work / Personal. Tagged: Sargazo RD and the service-centre locator.
+- Sargazo RD page embeds the working map (loads on click, 8.5 MB standalone build at `/demos/sargazo-rd/`), with a full-screen link.
 
 ## v2026.12.12 · AI agent case and framed covers
 

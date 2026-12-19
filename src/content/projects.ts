@@ -24,7 +24,6 @@ import saucesPesto from "../../public/projects/screens/book-of-sauces-pesto-pric
 import saucesMap from "../../public/projects/screens/book-of-sauces-map.jpg";
 import sargassoCover from "../../public/projects/sargasso-rd-cover.jpg";
 import sargassoCountry from "../../public/projects/screens/sargasso-rd-country.jpg";
-import sargassoRisk from "../../public/projects/screens/sargasso-rd-macao-risk.jpg";
 import sargassoSatellite from "../../public/projects/screens/sargasso-rd-macao-satellite.jpg";
 import { todo, type CaseSection, type Copy } from "./types";
 import { caseStudies } from "./work";
@@ -71,7 +70,7 @@ export type PersonalProject = ProjectCard & {
   gallery?: { src: StaticImageData; alt: string; caption: string; wide?: boolean; /** Shows the image in a macOS app window with this title. */ window?: string }[];
   link?: { href: string; label: string };
   /** A working version of the project embedded on its page. */
-  embed?: "book-of-sauces";
+  embed?: "book-of-sauces" | "sargazo-rd";
 };
 
 export const personalProjects: PersonalProject[] = [
@@ -196,6 +195,8 @@ export const personalProjects: PersonalProject[] = [
     year: "2026",
     image: { src: sargassoCover, alt: "Sargazo RD in a browser window: Playa Macao selected on a map of the east coast, with the NOAA coastal risk line in orange and a Moderate rating in the side panel" },
     tags: ["Geospatial", "Satellite imagery", "Data products"],
+    embed: "sargazo-rd",
+    link: { href: "/demos/sargazo-rd/#macao", label: "Open the live map full screen" },
     sections: [
       {
         label: "What it is",
@@ -225,7 +226,6 @@ export const personalProjects: PersonalProject[] = [
     ],
     gallery: [
       { wide: true, src: sargassoCountry, window: "Sargazo RD", alt: "Sargazo RD overview: the whole Dominican coast coloured by NOAA risk level, beach pins, and a list of 25 beaches with their coastal risk", caption: "The whole coast on one map, coloured by NOAA's regional risk. 17 Dec 2026 report." },
-      { wide: true, src: sargassoRisk, window: "Sargazo RD", alt: "Playa Macao selected: a Moderate regional risk, beach status Insufficient data, and the latest Sentinel-2 read in the side panel", caption: "One beach: regional risk, beach status and the latest satellite read, each with its date." },
       { wide: true, src: sargassoSatellite, window: "Sargazo RD", alt: "Satellite view for Playa Macao: a Sentinel-2 window over the water, coloured by the floating-algae index, with land and cloud cells masked", caption: "Satellite view: a Sentinel-2 window off Playa Macao, coloured by the floating-algae index. Experimental, not verified on the beach." },
     ],
   },

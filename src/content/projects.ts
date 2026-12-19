@@ -193,7 +193,7 @@ export const personalProjects: PersonalProject[] = [
     title: "Sargazo RD",
     summary: "A coast map of the Dominican Republic that shows sargassum risk per beach, from NOAA reports and Sentinel-2 satellite imagery.",
     year: "2026",
-    image: { src: sargassoCover, alt: "Sargazo RD in a browser window: Playa Macao selected on a map of the east coast, with the NOAA coastal risk line in orange and a Moderate rating in the side panel" },
+    image: { src: sargassoCover, alt: "Sargazo RD in a browser window: the whole island of Hispaniola, with the Dominican coast coloured by NOAA sargassum risk and beach pins along it" },
     tags: ["Geospatial", "Satellite imagery", "Data products"],
     embed: "sargazo-rd",
     link: { href: "/demos/sargazo-rd/#macao", label: "Open the live map full screen" },

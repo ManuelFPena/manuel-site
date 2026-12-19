@@ -7,13 +7,17 @@ import { Mat } from "./Mat";
 import { ProjectCover } from "./ProjectCover";
 import { Text } from "./Text";
 
-type Filter = "all" | ProjectKind;
+type Filter = "all" | ProjectKind | "geospatial";
 
 const filters: { value: Filter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "work", label: "Work" },
   { value: "personal", label: "Personal" },
+  { value: "geospatial", label: "Geospatial" },
 ];
+
+const matches = (p: ProjectCard, f: Filter) =>
+  f === "all" ? true : f === "geospatial" ? Boolean(p.geospatial) : p.kind === f;
 
 /**
  * Selected work as a grid of framed covers: two columns on desktop, one on phones.
@@ -29,7 +33,7 @@ export function ProjectGrid({
   headingLevel?: "h2" | "h3";
 }) {
   const [filter, setFilter] = useState<Filter>("all");
-  const visible = filter === "all" ? projects : projects.filter((p) => p.kind === filter);
+  const visible = projects.filter((p) => matches(p, filter));
   const Heading = headingLevel;
 
   return (
@@ -37,7 +41,7 @@ export function ProjectGrid({
       {showFilter && (
         <div role="group" aria-label="Filter projects" className="mb-8 flex flex-wrap gap-2">
           {filters.map((f) => {
-            const count = f.value === "all" ? projects.length : projects.filter((p) => p.kind === f.value).length;
+            const count = projects.filter((p) => matches(p, f.value)).length;
             const active = filter === f.value;
             return (
               <button

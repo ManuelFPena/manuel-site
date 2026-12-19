@@ -2,6 +2,11 @@
 
 Versions of manuel-site, newest first. Each version is a git tag; every push to `main` redeploys the live site on Cloudflare Pages.
 
+## v2026.12.19 · Sargazo RD and a Geospatial filter
+
+- New personal project: **Sargazo RD** (`/work/sargasso-rd/`). A coast map of the Dominican Republic with NOAA regional sargassum risk and Sentinel-2 satellite reads per beach. Framed cover and three screens (whole coast, Playa Macao risk, Playa Macao satellite).
+- Work page: new **Geospatial** filter next to All / Work / Personal. Tagged: Sargazo RD and the service-centre locator.
+
 ## v2026.12.12 · AI agent case and framed covers
 
 - New work case 02, right after Home.ID: **An AI agent that checks** (`/work/product-page-checker/`), from the hf-lab project. A self-initiated pilot: a tool-using agent on a Hugging Face model (Qwen2.5-7B, MLX) checks public Home.ID product-page documents.

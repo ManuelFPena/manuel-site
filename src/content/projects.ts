@@ -22,6 +22,10 @@ import checkoutAutoRegistration from "../../public/projects/checkout-auto-regist
 import saucesCover from "../../public/projects/book-of-sauces-cover.jpg";
 import saucesPesto from "../../public/projects/screens/book-of-sauces-pesto-price.jpg";
 import saucesMap from "../../public/projects/screens/book-of-sauces-map.jpg";
+import sargassoCover from "../../public/projects/sargasso-rd-cover.jpg";
+import sargassoCountry from "../../public/projects/screens/sargasso-rd-country.jpg";
+import sargassoRisk from "../../public/projects/screens/sargasso-rd-macao-risk.jpg";
+import sargassoSatellite from "../../public/projects/screens/sargasso-rd-macao-satellite.jpg";
 import { todo, type CaseSection, type Copy } from "./types";
 import { caseStudies } from "./work";
 
@@ -53,6 +57,8 @@ export type ProjectCard = {
   tone?: CoverTone;
   /** Short word or two drawn large on a generated cover. */
   mark?: string;
+  /** Works with location data (maps, geocoding, satellite imagery). Drives the Geospatial filter. */
+  geospatial?: boolean;
 };
 
 export type PersonalProject = ProjectCard & {
@@ -181,6 +187,48 @@ export const personalProjects: PersonalProject[] = [
       { wide: true, src: mapalabPositions, alt: "MAPALAB Positions page with stop-level warnings, a return chart, a holdings table and the AI assistant's portfolio summary", caption: "Positions, with stop-level warnings and the AI assistant's summary. Dummy data." },
     ],
   },
+  {
+    slug: "sargasso-rd",
+    kind: "personal",
+    geospatial: true,
+    title: "Sargazo RD",
+    summary: "A coast map of the Dominican Republic that shows sargassum risk per beach, from NOAA reports and Sentinel-2 satellite imagery.",
+    year: "2026",
+    image: { src: sargassoCover, alt: "Sargazo RD in a browser window: Playa Macao selected on a map of the east coast, with the NOAA coastal risk line in orange and a Moderate rating in the side panel" },
+    tags: ["Geospatial", "Satellite imagery", "Data products"],
+    sections: [
+      {
+        label: "What it is",
+        body: "A free, Spanish-first map of 25 Dominican beaches. Pick a beach to see the regional sargassum risk on the nearby coast and what the latest satellite pass shows in the water.",
+      },
+      {
+        label: "How it works",
+        body: [
+          "Regional risk: NOAA's daily sargassum risk reports, parsed from the source files and drawn as coloured lines along the coast.",
+          "Satellite: for each beach, a 2.56 km window of recent Sentinel-2 imagery, masked to clear water, with a floating-algae index per 20 m cell.",
+          "Every reading shows its date, source and reliability. Regional risk, a satellite signal and a verified beach visit are kept as separate things.",
+        ],
+      },
+      {
+        label: "What I built",
+        body: [
+          "A spatial data pipeline: NOAA files validated and loaded into SQLite, satellite reads stored with their footprint and quality.",
+          "A map app with a dated timeline, saved beaches and a risk, satellite and beach view per location.",
+          "A QGIS project built from the same records, so the data can be checked outside the app.",
+        ],
+      },
+      {
+        label: "Status",
+        body: "Working prototype, December 2026. Two NOAA reports and 56 satellite windows loaded. No verified beach visits or forecasts yet, so the map does not rate the sand.",
+      },
+      { label: "Built with", body: "React, TypeScript and D3 for the map. Python and SQLite for the data. QGIS for the GIS project. Data from NOAA/USF and Copernicus Sentinel-2." },
+    ],
+    gallery: [
+      { wide: true, src: sargassoCountry, window: "Sargazo RD", alt: "Sargazo RD overview: the whole Dominican coast coloured by NOAA risk level, beach pins, and a list of 25 beaches with their coastal risk", caption: "The whole coast on one map, coloured by NOAA's regional risk. 17 Dec 2026 report." },
+      { wide: true, src: sargassoRisk, window: "Sargazo RD", alt: "Playa Macao selected: a Moderate regional risk, beach status Insufficient data, and the latest Sentinel-2 read in the side panel", caption: "One beach: regional risk, beach status and the latest satellite read, each with its date." },
+      { wide: true, src: sargassoSatellite, window: "Sargazo RD", alt: "Satellite view for Playa Macao: a Sentinel-2 window over the water, coloured by the floating-algae index, with land and cloud cells masked", caption: "Satellite view: a Sentinel-2 window off Playa Macao, coloured by the floating-algae index. Experimental, not verified on the beach." },
+    ],
+  },
 ];
 
 /** Commercial case studies as cards. Generated covers until real visuals are added. */
@@ -232,6 +280,8 @@ const workCovers: Record<string, ProjectCard["image"]> = {
     alt: "Home.ID service-centre locator: a map of Italy with repair-centre pins beside a searchable list",
   },
 };
+/** Work cases that use location data. */
+const geospatialCases = new Set(["service-center-locator"]);
 const workCards: ProjectCard[] = caseStudies.map((c, i) => ({
   slug: c.slug,
   kind: "work",
@@ -241,6 +291,7 @@ const workCards: ProjectCard[] = caseStudies.map((c, i) => ({
   image: workCovers[c.slug],
   tone: tones[i % tones.length],
   mark: c.index,
+  geospatial: geospatialCases.has(c.slug),
 }));
 
 /** Grid order: work first, then personal projects. */

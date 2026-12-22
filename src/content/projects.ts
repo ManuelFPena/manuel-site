@@ -196,7 +196,7 @@ export const personalProjects: PersonalProject[] = [
     image: { src: sargassoCover, alt: "Sargazo RD in a browser window: the whole island of Hispaniola, with the Dominican coast coloured by NOAA sargassum risk and beach pins along it" },
     tags: ["Geospatial", "Satellite imagery", "Data products"],
     embed: "sargazo-rd",
-    link: { href: "/demos/sargazo-rd/#macao", label: "Open the live map full screen" },
+    link: { href: "https://sargazord.netlify.app/", label: "Open the live app" },
     sections: [
       {
         label: "What it is",

@@ -203,7 +203,13 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
               poster={sargassoPoster}
               posterAlt="Sargazo RD with Playa Macao selected: regional risk, beach status and the latest satellite read"
             />
-            <p className="eyebrow mt-3">The working map, with data up to 18 Dec 2026. Spanish interface.</p>
+            <p className="eyebrow mt-3">
+              A copy of the map with data up to 18 Dec 2026. Spanish interface.{" "}
+              <a href="https://sargazord.netlify.app/" target="_blank" rel="noopener noreferrer" className="link-underline text-ink">
+                Live app at sargazord.netlify.app <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
           </div>
         )}
         {!p.embed && !p.gallery?.length && (

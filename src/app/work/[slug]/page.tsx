@@ -97,11 +97,14 @@ function ProjectHeader({
   title,
   summary,
   meta,
+  action,
 }: {
   crumb: string;
   title: string;
   summary: string;
   meta: { label: string; value: ReactNode }[];
+  /** Optional link under the summary, e.g. to a live app. */
+  action?: ReactNode;
 }) {
   return (
     <>
@@ -114,6 +117,7 @@ function ProjectHeader({
       </nav>
       <h1 className="display mt-4 max-w-[20ch] text-6xl leading-[1.08] sm:text-7xl lg:text-9xl">{title}</h1>
       <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-muted sm:text-lg">{summary}</p>
+      {action && <div className="mt-5">{action}</div>}
 
       <dl className="mt-8 grid max-w-[860px] grid-cols-1 border-t border-rule sm:grid-cols-3">
         {meta.map((m, i) => (
@@ -173,6 +177,16 @@ function NextLinks({ slug }: { slug: string }) {
   );
 }
 
+/** Link out of a personal project (its live app), shown under the summary and at the end. */
+function ProjectLink({ link }: { link: { href: string; label: string } }) {
+  return (
+    <a href={link.href} target="_blank" rel="noopener noreferrer" className="link-underline pb-0.5 font-medium">
+      {link.label} <span aria-hidden="true" className="text-accent">↗</span>
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
 /** Lighter page for personal / fun projects: cover, a few short sections, screenshots. */
 function PersonalProjectPage({ p }: { p: PersonalProject }) {
   return (
@@ -187,6 +201,7 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
             { label: "Year", value: p.year ? <Text value={p.year} /> : "Ongoing" },
             { label: "Focus", value: <Tags items={p.tags} /> },
           ]}
+          action={p.link && <ProjectLink link={p.link} />}
         />
 
         {/* A working embed comes first; with a gallery, the screenshots below do the job; otherwise the cover. */}
@@ -257,10 +272,7 @@ function PersonalProjectPage({ p }: { p: PersonalProject }) {
 
         {p.link && (
           <div className="mt-8">
-            <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="link-underline pb-0.5 font-medium">
-              {p.link.label} <span aria-hidden="true" className="text-accent">↗</span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            <ProjectLink link={p.link} />
           </div>
         )}
 

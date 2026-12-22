@@ -121,12 +121,13 @@ Joins happen by `slug`: `work.ts` (story) + `projects.ts` (cover) + `screens.ts`
 
 ## Password gate
 
-[`functions/_middleware.js`](../../functions/_middleware.js) runs before every request on Cloudflare Pages.
+[`functions/_middleware.js`](../../functions/_middleware.js) runs before every request on Cloudflare Pages. Only locked paths need the password: `/work` and everything under it, `/projects/`, `/demos/`, `/private/` (`LOCKED`). Other paths are served to everyone.
 
 - No `SITE_PASSWORD` → 503 "This site is not available yet." (fails closed).
-- Cookie `mf_access` equal to SHA-256 of `manuel-site:<password>` → serves the file and adds `X-Robots-Tag: noindex, nofollow`.
+- Public path, or cookie `mf_access` equal to SHA-256 of `manuel-site:<password>` → serves the file and adds `X-Robots-Tag: noindex, nofollow`.
 - `POST /__access` with the right password → 303 redirect to the requested page with the cookie (30 days, `HttpOnly; Secure; SameSite=Lax`). Redirect target is checked to be a local path.
-- Otherwise → 401 login page (inline HTML and CSS, `no-store`).
+- Locked path without the cookie → 401 login page (inline HTML and CSS, `no-store`, link back to Home). Client-side navigation to a locked page gets the 401 and Next.js falls back to a full page load, which shows the login page.
+- The project grid ([`ProjectGrid.tsx`](../../src/components/ProjectGrid.tsx)) gets card fields only (`toCard` in [`projects.ts`](../../src/content/projects.ts)) and takes labels from [`kinds.ts`](../../src/content/kinds.ts), so no project page text ends up in the public HTML or JavaScript.
 - Changing the password changes the cookie value, so everyone has to log in again.
 
 ## Generated metadata

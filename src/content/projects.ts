@@ -36,12 +36,8 @@ import { caseStudies } from "./work";
  *
  * Covers: a screenshot (`image`) or, until one exists, a generated cover (`tone`).
  */
-export type ProjectKind = "work" | "personal";
-
-export const kindLabel: Record<ProjectKind, string> = {
-  work: "Work",
-  personal: "Personal / fun project",
-};
+import { kindLabel, type ProjectKind } from "./kinds";
+export { kindLabel, type ProjectKind };
 
 /** Colour pairs for generated covers. Kept muted so they sit next to real screenshots. */
 export type CoverTone = "navy" | "mint" | "aqua" | "steel";
@@ -295,6 +291,13 @@ const workCards: ProjectCard[] = caseStudies.map((c, i) => ({
 }));
 
 /** Grid order: work first, then personal projects. */
-export const projects: ProjectCard[] = [...workCards, ...personalProjects];
+/**
+ * Card fields only. The grid on Home is public while project pages are password
+ * protected, so the cards must not carry a project's sections or gallery.
+ */
+const toCard = ({ slug, kind, title, summary, year, image, tone, mark, geospatial }: ProjectCard): ProjectCard => ({
+  slug, kind, title, summary, year, image, tone, mark, geospatial,
+});
+export const projects: ProjectCard[] = [...workCards, ...personalProjects].map(toCard);
 
 export const getPersonalProject = (slug: string) => personalProjects.find((p) => p.slug === slug);

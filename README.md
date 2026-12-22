@@ -86,15 +86,20 @@ All copy lives in `src/content/`:
 
 No confidential figures, internal architecture, stakeholder names, internal URLs, incidents or proprietary data. Outcomes use public-safe or relative indicators only.
 
-## Deploy on Cloudflare Pages (password protected)
+## Deploy on Cloudflare Pages (work pages password protected)
 
 The site is a static export with a password gate in `functions/_middleware.js`.
-Every request goes through the gate; the right password sets a 30-day cookie.
+Home, About, Experience and Thinking are public. The work pages (`/work/`, each
+project, and the files under `/projects/` and `/demos/`) need the password; the
+right password sets a 30-day cookie and opens the page that was asked for.
+The project grid on Home only carries card fields (title, summary, cover), so
+the project details stay behind the gate; keep it that way when adding fields.
+Search engines are still kept out (`noindex`, robots.txt) until `NEXT_PUBLIC_PUBLIC=1`.
 
 1. Cloudflare dashboard > Workers & Pages > Create > Pages > Connect to Git, pick this repo.
 2. Build settings: framework preset **None**, build command `npm run build`, output directory `out`.
 3. Settings > Variables and Secrets: add `SITE_PASSWORD` (type **Secret**) for Production and Preview. Add `NEXT_PUBLIC_SITE_URL` (the production URL).
-4. Redeploy. Without `SITE_PASSWORD` the site stays locked.
+4. Redeploy. Without `SITE_PASSWORD` the whole site stays locked.
 
 Change the password any time by editing the variable and redeploying; everyone is then asked again.
 

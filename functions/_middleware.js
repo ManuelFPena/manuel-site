@@ -1,9 +1,11 @@
 /**
  * Password gate for Cloudflare Pages.
  *
- * Every request passes through here before a page is served. Visitors without
- * the access cookie get a password page; the right password sets the cookie
- * for 30 days. The password lives in Cloudflare as the SITE_PASSWORD
+ * Every request passes through here before a page is served. Home, About,
+ * Experience and Thinking are open to everyone. The work pages (/work/ and each
+ * project, with their data files, screenshots and demos) need the password:
+ * visitors without the access cookie get a password page there; the right
+ * password sets the cookie for 30 days and sends them on to the page they asked for. The password lives in Cloudflare as the SITE_PASSWORD
  * environment variable, never in this repo.
  *
  * If SITE_PASSWORD is not set, the site stays locked (fail closed).
@@ -14,6 +16,10 @@
  */
 const COOKIE = "mf_access";
 const MAX_AGE = 60 * 60 * 24 * 30;
+
+/** Paths that need the password. Everything else is public. */
+const LOCKED = ["/work", "/projects/", "/demos/", "/private/"];
+const isLocked = (path) => LOCKED.some((p) => path === p || path.startsWith(p.endsWith("/") ? p : `${p}/`) || path.startsWith(`${p}.`));
 
 async function token(secret) {
   const data = new TextEncoder().encode(`manuel-site:${secret}`);
@@ -65,20 +71,23 @@ function loginPage({ dest, error, status }) {
            background:var(--ink); color:var(--bg); cursor:pointer; }
   button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
   .error { color:var(--error); font-size:14px; margin:10px 0 0; }
+  .back { margin:28px 0 0; font-size:15px; }
+  .back a { color:var(--accent); }
 </style>
 </head>
 <body>
 <main>
   <p class="name">Manuel Fernández</p>
-  <h1>Private portfolio</h1>
-  <p class="lead">Enter the password from my CV to see my work.</p>
+  <h1>Project details</h1>
+  <p class="lead">The full case studies are password protected. Enter the password from my CV to see them.</p>
   <form method="post" action="/__access">
     <input type="hidden" name="next" value="${escapeHtml(dest)}">
     <label for="password">Password</label>
     <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
     ${error ? '<p class="error" role="alert">That password didn’t work. Check the one on my CV.</p>' : ""}
-    <button type="submit">View portfolio</button>
+    <button type="submit">View the work</button>
   </form>
+  <p class="back"><a href="/">← Back to the home page</a></p>
 </main>
 </body>
 </html>`;
@@ -119,7 +128,7 @@ export async function onRequest({ request, env, next }) {
     return loginPage({ dest, error: true, status: 401 });
   }
 
-  if (readCookie(request, COOKIE) === expected) {
+  if (!isLocked(url.pathname) || readCookie(request, COOKIE) === expected) {
     const response = await next();
     const headers = new Headers(response.headers);
     headers.set("X-Robots-Tag", "noindex, nofollow");

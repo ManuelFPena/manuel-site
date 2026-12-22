@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { kindLabel, type ProjectCard, type ProjectKind } from "@/content/projects";
+import type { ProjectCard } from "@/content/projects";
+import { kindLabel, type ProjectKind } from "@/content/kinds";
 import { Mat } from "./Mat";
 import { ProjectCover } from "./ProjectCover";
 import { Text } from "./Text";

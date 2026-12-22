@@ -7,7 +7,7 @@ It shows his work as case studies, his career, how he works, and a few personal 
 
 - **Repository:** `github.com/ManuelFPena/manuel-site` (package name `manuel-fernandez-site`, [`package.json`](../../package.json))
 - **Hosting:** Cloudflare Pages, redeployed on every push to `main` ([`CHANGELOG.md`](../../CHANGELOG.md), [`README.md`](../../README.md))
-- **Access:** password protected. Every request passes a password gate ([`functions/_middleware.js`](../../functions/_middleware.js)); the password is on Manuel's CV.
+- **Access:** Home, About, Experience and Thinking are public. The work pages (`/work/` and each project, plus `/projects/` and `/demos/` files) need a password ([`functions/_middleware.js`](../../functions/_middleware.js)); the password is on Manuel's CV. The Home grid shows only card fields, so details stay behind the gate.
 - **Search engines:** blocked by default ("stealth mode"): `noindex` meta, `robots.txt` disallows everything, and the gate adds `X-Robots-Tag: noindex, nofollow` ([`src/content/site.ts`](../../src/content/site.ts) `private`, [`src/app/robots.ts`](../../src/app/robots.ts)).
 
 ## Who it is for

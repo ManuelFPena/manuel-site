@@ -4,8 +4,6 @@ import { Evolution } from "@/components/Evolution";
 import { Portrait } from "@/components/Portrait";
 import { Principles } from "@/components/Principles";
 import { Section } from "@/components/Section";
-import { ProjectGrid } from "@/components/ProjectGrid";
-import { projects } from "@/content/projects";
 import { contactHref, contactLinks, site } from "@/content/site";
 import { isTodo } from "@/content/types";
 
@@ -61,7 +59,7 @@ export default function HomePage() {
               )}
             </ul>
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-              <ArrowLink href="/work/">Selected work</ArrowLink>
+              <ArrowLink href="/work/">Case studies on request</ArrowLink>
               <ArrowLink href="/about/">About me</ArrowLink>
             </div>
           </div>
@@ -93,10 +91,9 @@ export default function HomePage() {
         <Evolution />
       </Section>
 
-      <Section id="projects" label="Personal projects" title="Things I build for fun.">
-        <ProjectGrid projects={projects.filter((p) => p.kind === "personal")} />
-        <p className="mt-8 text-sm text-muted">
-          Case studies from my work are shared on request.{" "}
+      <Section id="work" label="Selected work" title="Case studies on request.">
+        <p className="max-w-[52ch] text-base leading-relaxed text-muted sm:text-lg">
+          My case studies cover work for my employer, so I share them on request.{" "}
           <a href="/work/" className="link-underline pb-0.5 text-accent hover:text-ink">
             Request access
           </a>

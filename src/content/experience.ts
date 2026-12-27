@@ -32,10 +32,10 @@ export const chapters: Chapter[] = [
         org: "Versuni (formerly Philips Domestic Appliances) · Amsterdam",
         bullets: [
           "Product owner for Home.ID, the post-purchase platform for Philips home appliances in 57 countries and scaling: registration, support, search and repair.",
-          "Added product registration to checkout on Philips webshops in 19 countries: 8 in 10 buyers opt in, and registrations rose 36%.",
-          "Connected Home.ID to the central product catalog: 4× more products available for registration and support within two weeks of release.",
+          "Added product registration to checkout on Philips webshops in 19 countries, raising both registrations and marketing opt-in.",
+          "Connected Home.ID to the central product catalog, multiplying the products available for registration and support within two weeks of release.",
           "Replaced a PDF list of repair centers with a location-based map, designed to reduce care contacts and steer consumers to repair. Launched in Italy, then rolled out further.",
-          "Analyzed support-search behavior and traced failed searches to product codes: about 10% of users type the full code from the label. Defined the fix so search accepts every format, with KPI targets.",
+          "Analyzed support-search behavior and traced failed searches to product codes: many users type the full code from the label. Defined the fix so search accepts every format, with KPI targets.",
         ],
         focus: ["Post-purchase", "Product data", "Search", "Repair"],
       },
@@ -52,7 +52,7 @@ export const chapters: Chapter[] = [
         bullets: [
           "Ran a cross-functional analytics and data product squad supporting D2C growth across EU markets.",
           "Product Manager for internal data products: data models, KPIs and tooling for lifecycle, activation and monetization.",
-          "Built the HomeID app user-state framework (churned to loyal) end to end. It showed connected-appliance owners were 4× more likely to be loyal, shifting focus to registration and opt-in; loyal users grew 21% year on year.",
+          "Built the HomeID app user-state framework (churned to loyal) end to end. It showed connected-appliance owners were far more likely to be loyal, shifting focus to registration and opt-in; loyal users grew year on year.",
           "Defined measurement frameworks and experiments to evaluate campaign and lifecycle performance across owned and paid channels.",
           "Quantified the business impact of data initiatives (conversion, opt-in growth, revenue) and aligned commercial, CRM and marketing stakeholders.",
           "Turned fragmented commercial, CRM and behavioral data into unified reporting used across marketing, product and business teams.",

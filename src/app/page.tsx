@@ -93,8 +93,14 @@ export default function HomePage() {
         <Evolution />
       </Section>
 
-      <Section id="work" label="Selected work" title="Work and things I build for fun.">
-        <ProjectGrid projects={projects} />
+      <Section id="projects" label="Personal projects" title="Things I build for fun.">
+        <ProjectGrid projects={projects.filter((p) => p.kind === "personal")} />
+        <p className="mt-8 text-sm text-muted">
+          Case studies from my work are shared on request.{" "}
+          <a href="/work/" className="link-underline pb-0.5 text-accent hover:text-ink">
+            Request access
+          </a>
+        </p>
       </Section>
 
       <Section id="principles" label="How I work" title="Five principles.">

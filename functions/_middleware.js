@@ -72,14 +72,14 @@ function loginPage({ dest, error, status }) {
   button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
   .error { color:var(--error); font-size:14px; margin:10px 0 0; }
   .back { margin:28px 0 0; font-size:15px; }
-  .back a { color:var(--accent); }
+  .back a, p.lead a { color:var(--accent); }
 </style>
 </head>
 <body>
 <main>
   <p class="name">Manuel Fernández</p>
   <h1>Project details</h1>
-  <p class="lead">The full case studies are password protected. Enter the password from my CV to see them.</p>
+  <p class="lead">These case studies cover work for my employer, so I share them on request. Have the password from my CV? Enter it below. Otherwise, <a href="mailto:ma.fernanp@gmail.com?subject=Access%20to%20your%20case%20studies">email me</a> and I’ll send it.</p>
   <form method="post" action="/__access">
     <input type="hidden" name="next" value="${escapeHtml(dest)}">
     <label for="password">Password</label>
